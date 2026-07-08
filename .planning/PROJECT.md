@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A reusable Claude Code project that reads an RFP (Request for Proposal) PDF and produces the early deliverables a solution architect needs to respond to it. The user — a delivery or pre-sales team member, not a developer — drops in a PDF, runs a single slash command (`/analyze-rfp`), and the tool works through six deliverables in order, pausing after each to let the user approve, revise, or redo it. All reasoning happens inside Claude Code in-session; the only code written is thin plumbing (writing an Excel file, saving outputs).
+A reusable Claude Code project that reads an RFP (Request for Proposal) PDF and produces the early deliverables a solution architect needs to respond to it. The user — a delivery or pre-sales team member, not a developer — drops in a PDF, runs a single slash command (`/analyze-rfp`), and the tool first builds a knowledge graph of the RFP with graphify, then works through six deliverables in order, pausing after each to let the user approve, revise, or redo it. All reasoning happens inside Claude Code in-session (graphify included — it extracts via in-session subagents, no API keys); the only code written is thin plumbing (writing an Excel file, saving outputs).
 
 ## Core Value
 
@@ -17,7 +17,8 @@ A pre-sales team member can point the tool at one RFP PDF and get grounded, non-
 ### Active
 
 - [ ] Run end-to-end from a single slash command (`/analyze-rfp`) pointed at an RFP PDF, with minimal setup
-- [ ] Read the RFP PDF using Claude Code's native Read tool (no PDF-parsing dependency)
+- [ ] As the mandatory first step, build a knowledge graph of the RFP with graphify (hard dependency); ground all deliverables on it via `query`/`path`/`explain` and its EXTRACTED/INFERRED/AMBIGUOUS audit trail
+- [ ] Read the RFP PDF using Claude Code's native Read tool (no PDF-parsing dependency), complementing the graph for full-text quoting
 - [ ] Produce Deliverable 1 — Understanding summary: what the client wants, plus functional/non-functional requirements and constraints
 - [ ] Produce Deliverable 2 — Clarification questions: prioritized, each with a short reason it matters
 - [ ] Pause after clarification questions and let the user paste in answers, which feed all later deliverables (the main input loop)
@@ -34,9 +35,9 @@ A pre-sales team member can point the tool at one RFP PDF and get grounded, non-
 
 ### Out of Scope
 
-- External LLM API calls / API keys — all reasoning is Claude Code in-session; any project code must never call an LLM
-- Database, knowledge-graph engine, vector search, embeddings — unnecessary for a single RFP; reading and reasoning directly is enough
-- Heavy dependencies / elaborate frameworks — simplicity and reliability outrank sophistication
+- External LLM API calls / API keys — all reasoning is Claude Code in-session; any project code must never call an LLM. graphify runs in its keyless mode (in-session subagent extraction); `GEMINI_API_KEY`/`GOOGLE_API_KEY` must not be relied upon
+- External graph databases (Neo4j, FalkorDB), vector search, embeddings, and any separate database — not used; graphify's local `graphify-out/graph.json` is the only graph store, and one RFP per run needs nothing more
+- Heavy frameworks / elaborate orchestration libraries (LangChain, agent frameworks) — simplicity and reliability outrank sophistication (graphify is the one deliberate exception, chosen for grounded traceability)
 - Later-stage proposal artifacts (pricing models, full proposal document, contracts) — this covers the *early* SA deliverables only
 - Multi-RFP batch processing / persistence across runs — one RFP per run
 
@@ -45,6 +46,7 @@ A pre-sales team member can point the tool at one RFP PDF and get grounded, non-
 - **Runtime environment:** Runs entirely inside a Claude Code session. Claude Code does all analysis and reasoning; there is no separate model server and no API key.
 - **Code role:** Any code the project ships is plumbing only — writing the Excel WBS (via `openpyxl`), saving deliverable files, and light orchestration. It must never call an LLM.
 - **PDF ingestion:** Uses Claude Code's built-in Read tool for the PDF (native), avoiding any PDF-parsing dependency. For long or table-heavy RFPs this may need page-range reads.
+- **Knowledge graph (graphify):** The mandatory first step runs graphify (`/graphify <rfp>`) to build a persistent local knowledge graph (`graphify-out/`) of the RFP's entities and relationships. graphify self-installs (`graphifyy` via uv/pipx/pip) and, with no Gemini/Google key set, does its semantic extraction through Claude Code in-session subagents — so it adds a dependency but no external LLM/API-key dependence. Its `source_location` citations and EXTRACTED/INFERRED/AMBIGUOUS audit trail directly support the grounding discipline; deliverables use `graphify query`/`path`/`explain`. It is a hard dependency: if graphify is unavailable, fails, or yields an empty graph, the run stops with a clear error.
 - **Interaction model:** Mostly autonomous but checkpointed — the tool does the work, then pauses after each deliverable (approve / revise / redo). The clarification-questions step is a special pause where the user pastes answers back in to inform later deliverables.
 - **Cross-deliverable consistency matters:** deliverables must not contradict each other (e.g., don't propose Kubernetes and then omit DevOps from the team plan).
 - **Reference material the user provides:** the RFP PDF (required input); optionally a client-notes file and a sample WBS spreadsheet; and an evaluation rubric describing how output is scored.
@@ -52,7 +54,7 @@ A pre-sales team member can point the tool at one RFP PDF and get grounded, non-
 ## Constraints
 
 - **Runtime**: All reasoning in-session via Claude Code — no external LLM API, no API keys — because the project must run with almost no setup and no credentials.
-- **Tech stack**: Minimal — Python plumbing with `openpyxl` for Excel; native Read tool for PDF; no DB, no vector search, no heavy deps — because simplicity and reliability are the top-priority quality bar.
+- **Tech stack**: Minimal — Python plumbing with `openpyxl` for Excel; native Read tool for PDF; graphify (`graphifyy`) for the knowledge graph, run keyless (in-session extraction); no DB, no vector search, no other heavy deps — because simplicity and reliability are the top-priority quality bar, and graphify is the one deliberate exception for grounded traceability.
 - **Timeline**: Built and demoable in ~4 hours — favor a thin end-to-end path over any one elaborate feature.
 - **Correctness**: Grounded output only — every claim tagged RFP-sourced or assumption, no hallucinated client facts, missing info stated explicitly.
 - **Reusability**: Must handle the next RFP with no rewrite — invocation and outputs are parameterized per run.
@@ -62,7 +64,8 @@ A pre-sales team member can point the tool at one RFP PDF and get grounded, non-
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Slash-command invocation (`/analyze-rfp`) | Deterministic, repeatable, easiest for a non-developer to run the same way every time; reusable for the next RFP without changes | — Pending |
-| Claude native Read tool for PDF (no parser lib) | Keeps dependencies at zero for ingestion; aligns with "keep it simple" | — Pending |
+| graphify as mandatory first step (hard dependency) | Builds a knowledge graph whose `source_location` citations + EXTRACTED/INFERRED/AMBIGUOUS audit trail strengthen the grounding/no-hallucination goal; keyless in-session extraction honors the no-external-LLM rule. Deliberately overrides the original "no knowledge-graph engine" simplicity exclusion | — Pending |
+| Claude native Read tool for PDF (no parser lib) | Keeps ingestion dependency-free and provides full text for accurate quoting alongside the graph; aligns with "keep it simple" | — Pending |
 | Excel via `openpyxl` (Python plumbing) | Standard, lightweight library for the one required binary output; no LLM involvement | — Pending |
 | Self-check grades against rubric file when present | Makes output optimize for exactly how it will be judged; harmless no-op when the file is absent | — Pending |
 | Deliverables as separate files in a per-run output folder | Keeps each checkpoint reviewable in isolation and supports one-RFP-per-run reuse | — Pending |

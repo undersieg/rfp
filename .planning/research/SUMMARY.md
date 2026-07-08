@@ -5,6 +5,8 @@
 **Researched:** 2026-07-08
 **Confidence:** HIGH (build approach & stack); MEDIUM (feature/pitfall prioritization — validate against a real RFP early)
 
+> **⚠ Post-research decision (supersedes parts of this summary):** After research, the user made graphify a **mandatory first step (hard dependency)**. This overrides the earlier "no knowledge-graph engine / read-and-reason directly" simplicity stance. Concretely: (1) **Phase 1 now begins by running graphify** (`/graphify <rfp>`) to build `graphify-out/graph.json` before Deliverable 1; if graphify is missing, fails, or yields an empty graph, the run stops. (2) graphify runs **keyless** — semantic extraction goes through Claude Code in-session subagents (no `GEMINI_API_KEY`/`GOOGLE_API_KEY`), so the no-external-LLM constraint still holds. (3) All deliverables ground on the graph via `query`/`path`/`explain`, and its `source_location` + EXTRACTED/INFERRED/AMBIGUOUS audit trail feeds the RFP/assumption tagging. (4) Still excluded: external graph DBs (Neo4j/FalkorDB), vector search, embeddings, separate databases — only graphify's local `graph.json` is used. Native PDF Read is retained alongside the graph for full-text quoting. Requirements GRAPH-01..04 in REQUIREMENTS.md are the source of truth.
+
 ## Executive Summary
 
 The RFP Analyzer is a Claude-Code slash-command tool that turns a single RFP PDF into six solution-architecture deliverables (understanding summary; prioritized clarification questions; Mermaid diagrams; an Excel WBS; a risk register; a team-allocation plan) in one ~4-hour session. All reasoning happens in-session via Claude; the only shipped code is thin Python plumbing (openpyxl for Excel I/O and file saving). It never calls an external LLM.
@@ -67,11 +69,11 @@ Disk-as-state, checkpoint-based orchestration: the per-run output folder *is* th
 
 Granularity is **coarse** (3–5 phases). The research's finer 8-step build order collapses into the following, structured so a working end-to-end demo exists after Phase 1 and the one real code risk (Excel plumbing + PDF chunking) is de-risked early.
 
-### Phase 1: Walking Skeleton — command, PDF ingestion, first deliverable, checkpoint loop
-**Rationale:** Prove invocation, on-disk state, PDF ingestion, and the approve/revise/redo loop before adding content breadth — gives an end-to-end demo immediately (top user priority: thin path over any one elaborate feature).
-**Delivers:** `/analyze-rfp` Skill scaffold; per-run output folder + disk-as-state persistence; native PDF read with page-count detection + chunked/page-ranged reads and coverage tracking; Deliverable 1 (understanding summary) with basic RFP/assumption tagging; generic approve/revise/redo checkpoint loop.
-**Uses:** Claude Code Skill format; native Read tool.
-**Avoids:** long-RFP under-reading (Pitfall 4); state loss across checkpoints.
+### Phase 1: Walking Skeleton — command, graphify ingestion, PDF read, first deliverable, checkpoint loop
+**Rationale:** Prove invocation, on-disk state, graphify ingestion + PDF read, and the approve/revise/redo loop before adding content breadth — gives an end-to-end demo immediately (top user priority: thin path over any one elaborate feature).
+**Delivers:** `/analyze-rfp` Skill scaffold; per-run output folder + disk-as-state persistence; **graphify run as the mandatory first step (hard dependency) building `graphify-out/graph.json`, keyless/in-session, with an explicit stop-on-failure/empty-graph gate**; native PDF read with page-count detection + chunked/page-ranged reads and coverage tracking; Deliverable 1 (understanding summary) grounded on the graph + RFP with RFP/assumption tagging; generic approve/revise/redo checkpoint loop.
+**Uses:** Claude Code Skill format; graphify (`graphifyy`, keyless); native Read tool.
+**Avoids:** long-RFP under-reading (Pitfall 4); state loss across checkpoints; ungrounded claims (graph audit trail).
 
 ### Phase 2: Grounding foundation + Excel plumbing (built & tested in isolation)
 **Rationale:** Design the grounding/consistency discipline once and reuse it across all six deliverables; de-risk the only library-heavy, non-reasoning component (openpyxl) standalone rather than last.
