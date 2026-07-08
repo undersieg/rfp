@@ -103,13 +103,51 @@ Which phases cover which requirements. Populated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (to be filled by roadmapper) | — | Pending |
+| CORE-01 | Phase 1 | Pending |
+| CORE-02 | Phase 1 | Pending |
+| CORE-03 | Phase 1 | Pending |
+| CORE-04 | Phase 1 | Pending |
+| CORE-05 | Phase 1 | Pending |
+| CORE-06 | Phase 2 | Pending |
+| GRAPH-01 | Phase 1 | Pending |
+| GRAPH-02 | Phase 1 | Pending |
+| GRAPH-03 | Phase 1 | Pending |
+| GRAPH-04 | Phase 1 | Pending |
+| IN-01 | Phase 1 | Pending |
+| IN-02 | Phase 1 | Pending |
+| IN-03 | Phase 1 | Pending |
+| IN-04 | Phase 4 | Pending |
+| IN-05 | Phase 2 | Pending |
+| GRND-01 | Phase 2 | Pending |
+| GRND-02 | Phase 2 | Pending |
+| GRND-03 | Phase 2 | Pending |
+| GRND-04 | Phase 2 | Pending |
+| GRND-05 | Phase 2 | Pending |
+| GRND-06 | Phase 2 | Pending |
+| D1-01 | Phase 1 | Pending |
+| D1-02 | Phase 1 | Pending |
+| D1-03 | Phase 1 | Pending |
+| D2-01 | Phase 3 | Pending |
+| D2-02 | Phase 3 | Pending |
+| D2-03 | Phase 3 | Pending |
+| D3-01 | Phase 3 | Pending |
+| D3-02 | Phase 3 | Pending |
+| D3-03 | Phase 3 | Pending |
+| D4-01 | Phase 4 | Pending |
+| D4-02 | Phase 4 | Pending |
+| D4-03 | Phase 4 | Pending |
+| D5-01 | Phase 4 | Pending |
+| D5-02 | Phase 4 | Pending |
+| D6-01 | Phase 4 | Pending |
+| D6-02 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 34 total
-- Mapped to phases: (pending roadmap)
-- Unmapped: (pending roadmap)
+- v1 requirements: 37 total (the previous "34" header count was stale; the enumerated list above is 37)
+- Mapped to phases: 37 (100%)
+- Unmapped: 0
+
+**By phase:** Phase 1 = 15 · Phase 2 = 8 · Phase 3 = 6 · Phase 4 = 8
 
 ---
 *Requirements defined: 2026-07-08*
-*Last updated: 2026-07-08 after initial definition*
+*Last updated: 2026-07-08 after roadmap creation (traceability populated; v1 count corrected 34 → 37)*
