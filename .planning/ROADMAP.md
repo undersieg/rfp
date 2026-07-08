@@ -30,7 +30,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The user receives Deliverable 1 (understanding summary) with a plain-language overview, a functional/non-functional/constraints split, and an explicit "Gaps / unknowns" section — with claims grounded on the graph + RFP and tagged RFP-sourced or assumption.
   4. After D1 the tool pauses for approve / revise / redo, and each approved output is written immediately to a per-run output folder so the run survives a context reset (disk is the source of truth).
   5. Pointing the command at a different RFP PDF produces a fresh, self-contained run with no code changes.
-**Plans**: TBD (est. 3)
+**Plans**: 3 plans
+- [ ] 01-01-PLAN.md — Scaffold the `/analyze-rfp` skill: command surface, input discovery, and per-run disk persistence (`runs/<slug>-<date>/`)
+- [ ] 01-02-PLAN.md — Ingestion: keyless graphify graph build (mandatory first step, hard-fail) + native PDF read with coverage + scanned warning
+- [ ] 01-03-PLAN.md — Deliverable 1 (grounded, 5-way provenance-tagged Understanding Summary) + approve/revise/redo checkpoint + end-to-end proof
 
 ### Phase 2: Grounding Foundation & Excel Plumbing
 **Goal**: Establish the shared grounding/self-check discipline that every deliverable reuses, and prove the Excel WBS plumbing in isolation — so later deliverables inherit rigor and the one real code risk is retired early rather than at the end.
