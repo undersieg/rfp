@@ -1,0 +1,236 @@
+{
+  "source": "input/rfp.pdf",
+  "total_pages": 3,
+  "pages_read": 3,
+  "n_chunks": 36,
+  "scanned_warning": false,
+  "sections": [
+    "(preamble)",
+    "1. Background and Objectives",
+    "2. Scope of Work",
+    "3. Functional Requirements",
+    "4. Non-Functional Requirements",
+    "5. Integration Requirements",
+    "6. Constraints",
+    "7. Commercial and Delivery Expectations",
+    "8. Evaluation Criteria"
+  ],
+  "chunks": [
+    {
+      "id": 0,
+      "page": 1,
+      "section": "(preamble)",
+      "text": "Request for Proposal — Customer Loyalty & Engagement Platform Client: NordMart Retail Group (fictional) RFP Reference: NMRG-2026-014 Issued: 2026-06-01 Proposals due: 2026-07-20"
+    },
+    {
+      "id": 1,
+      "page": 1,
+      "section": "1. Background and Objectives",
+      "text": "NordMart Retail Group operates 210 grocery and convenience stores across three countries and a growing e-commerce channel. Our current loyalty program runs on a legacy on-premise system that cannot support real-time offers, is expensive to change, and has no mobile presence. We are seeking a partner to design and deliver a new omnichannel Customer Loyalty & Engagement Platform to replace it. The primary business objective is to increase repeat-purchase rate and average basket size by delivering personalized, real-time offers across web, mobile app, in-store point-of-sale, and email. The platform must go live for a pilot in the Polish market before the 2026 holiday season."
+    },
+    {
+      "id": 2,
+      "page": 1,
+      "section": "2. Scope of Work",
+      "text": "The selected vendor will be responsible for the end-to-end solution:"
+    },
+    {
+      "id": 3,
+      "page": 1,
+      "section": "2. Scope of Work",
+      "text": "2.1 A customer-facing mobile application (iOS and Android) with digital loyalty card, personalized offers, points balance, and a rewards catalog."
+    },
+    {
+      "id": 4,
+      "page": 1,
+      "section": "2. Scope of Work",
+      "text": "2.2 A web portal with the same core capabilities for customers who do not use the app."
+    },
+    {
+      "id": 5,
+      "page": 1,
+      "section": "2. Scope of Work",
+      "text": "2.3 A loyalty rules and points engine that awards, expires, and redeems points according to configurable business rules maintained by NordMart staff."
+    },
+    {
+      "id": 6,
+      "page": 1,
+      "section": "2. Scope of Work",
+      "text": "2.4 A real-time personalization / offers service that selects offers per customer based on purchase history and segment."
+    },
+    {
+      "id": 7,
+      "page": 1,
+      "section": "2. Scope of Work",
+      "text": "2.5 Integrations with our existing systems (see Section 5)."
+    },
+    {
+      "id": 8,
+      "page": 1,
+      "section": "2. Scope of Work",
+      "text": "2.6 A back-office console for marketing staff to define campaigns, segments, and rewards, and to view reporting dashboards."
+    },
+    {
+      "id": 9,
+      "page": 1,
+      "section": "2. Scope of Work",
+      "text": "2.7 Migration of approximately 4.2 million existing loyalty member records and their historical points balances from the legacy system."
+    },
+    {
+      "id": 10,
+      "page": 2,
+      "section": "3. Functional Requirements",
+      "text": "FR-1 Customers can enrol, view points balance, and redeem rewards from mobile, web, and in-store POS."
+    },
+    {
+      "id": 11,
+      "page": 2,
+      "section": "3. Functional Requirements",
+      "text": "FR-2 The points engine must support configurable earn/burn rules, tiered membership levels (Standard, Silver, Gold), and time-limited bonus campaigns."
+    },
+    {
+      "id": 12,
+      "page": 2,
+      "section": "3. Functional Requirements",
+      "text": "FR-3 Marketing staff can create and schedule targeted campaigns without vendor involvement."
+    },
+    {
+      "id": 13,
+      "page": 2,
+      "section": "3. Functional Requirements",
+      "text": "FR-4 The personalization service must return an offer decision to the POS within the checkout flow."
+    },
+    {
+      "id": 14,
+      "page": 2,
+      "section": "3. Functional Requirements",
+      "text": "FR-5 The platform must support multi-language (Polish, Swedish, English) and multi-currency operation."
+    },
+    {
+      "id": 15,
+      "page": 2,
+      "section": "3. Functional Requirements",
+      "text": "FR-6 Reporting dashboards must show enrolment, redemption, and campaign performance, exportable to CSV."
+    },
+    {
+      "id": 16,
+      "page": 2,
+      "section": "4. Non-Functional Requirements",
+      "text": "NFR-1 The system must support at least 8,000 loyalty transactions per minute at peak (holiday season), scaling to double that within two years."
+    },
+    {
+      "id": 17,
+      "page": 2,
+      "section": "4. Non-Functional Requirements",
+      "text": "NFR-2 Personalization decisions returned to POS must complete within 200 ms at the 95th percentile."
+    },
+    {
+      "id": 18,
+      "page": 2,
+      "section": "4. Non-Functional Requirements",
+      "text": "NFR-3 Target availability is 99.9% for customer-facing services."
+    },
+    {
+      "id": 19,
+      "page": 2,
+      "section": "4. Non-Functional Requirements",
+      "text": "NFR-4 All customer personal data must be handled in compliance with GDPR; the client operates in the EU."
+    },
+    {
+      "id": 20,
+      "page": 2,
+      "section": "4. Non-Functional Requirements",
+      "text": "NFR-5 The solution should be cloud-based; NordMart has a corporate preference for Microsoft Azure but is open to alternatives with justification."
+    },
+    {
+      "id": 21,
+      "page": 2,
+      "section": "4. Non-Functional Requirements",
+      "text": "NFR-6 Disaster recovery: the client expects recovery from a regional outage, but specific RTO/RPO targets have not yet been defined."
+    },
+    {
+      "id": 22,
+      "page": 2,
+      "section": "5. Integration Requirements",
+      "text": "5.1 Point-of-Sale (POS): 210 stores running an existing POS from vendor \"RetailOne\". Integration method is assumed to be REST but has not been confirmed."
+    },
+    {
+      "id": 23,
+      "page": 2,
+      "section": "5. Integration Requirements",
+      "text": "5.2 E-commerce platform: existing SAP Commerce Cloud storefront."
+    },
+    {
+      "id": 24,
+      "page": 2,
+      "section": "5. Integration Requirements",
+      "text": "5.3 CRM / marketing: Salesforce Marketing Cloud for email and customer data."
+    },
+    {
+      "id": 25,
+      "page": 2,
+      "section": "5. Integration Requirements",
+      "text": "5.4 ERP: SAP S/4HANA for product and pricing master data."
+    },
+    {
+      "id": 26,
+      "page": 2,
+      "section": "5. Integration Requirements",
+      "text": "5.5 A single customer identity must be shared across all channels."
+    },
+    {
+      "id": 27,
+      "page": 2,
+      "section": "6. Constraints",
+      "text": "6.1 The pilot must launch in Poland before the 2026 holiday season (target: mid-November 2026). Full multi-country rollout is expected in 2027."
+    },
+    {
+      "id": 28,
+      "page": 3,
+      "section": "6. Constraints",
+      "text": "6.2 NordMart's internal IT team is small; the vendor is expected to own operations for at least the first 12 months and provide knowledge transfer."
+    },
+    {
+      "id": 29,
+      "page": 3,
+      "section": "6. Constraints",
+      "text": "6.3 The client has an indicative budget expectation but has not disclosed a figure; proposals should present effort and cost transparently."
+    },
+    {
+      "id": 30,
+      "page": 3,
+      "section": "6. Constraints",
+      "text": "6.4 Data residency: customer data for EU customers must remain within the EU."
+    },
+    {
+      "id": 31,
+      "page": 3,
+      "section": "7. Commercial and Delivery Expectations",
+      "text": "7.1 Proposals must include a work-breakdown structure with effort estimates."
+    },
+    {
+      "id": 32,
+      "page": 3,
+      "section": "7. Commercial and Delivery Expectations",
+      "text": "7.2 Proposals must include a proposed team composition and delivery timeline."
+    },
+    {
+      "id": 33,
+      "page": 3,
+      "section": "7. Commercial and Delivery Expectations",
+      "text": "7.3 Warranty and support terms should be described, including SLAs."
+    },
+    {
+      "id": 34,
+      "page": 3,
+      "section": "7. Commercial and Delivery Expectations",
+      "text": "7.4 Vendors should describe their approach to quality, testing, and security."
+    },
+    {
+      "id": 35,
+      "page": 3,
+      "section": "8. Evaluation Criteria",
+      "text": "Proposals will be evaluated on solution fit to requirements, delivery approach and realism, team strength, security and compliance approach, and total cost of ownership."
+    }
+  ]
+}

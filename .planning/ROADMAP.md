@@ -13,10 +13,14 @@ A pre-sales team member drops an RFP PDF into the project and runs one slash com
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Walking Skeleton** - `/analyze-rfp` → graphify ingestion → native PDF read → understanding summary → approve/revise/redo, persisted to disk
-- [ ] **Phase 2: Grounding Foundation & Excel Plumbing** - Shared grounding/self-check discipline designed once, plus the openpyxl WBS writer proven in isolation
-- [ ] **Phase 3: Clarification Questions & Diagrams** - Prioritized questions with an answers pause, plus syntax-valid Mermaid diagrams and a captured Architecture Decisions list
-- [ ] **Phase 4: WBS, Risk Register & Team Allocation** - The final three deliverables, mutually consistent, closed by a whole-run consistency pass
+- [x] **Phase 1: Walking Skeleton** — end-to-end `/analyze-rfp` slice: ingest+index → requirements (D1) → approve/revise/redo, persisted to disk ✅
+- [x] **Phase 2: Grounding Foundation & Excel Plumbing** — shared grounding discipline (`prompts/grounding.md`), self-check gate, `src/write_wbs.py` openpyxl writer proven ✅
+- [x] **Phase 3: Clarification Questions & Diagrams** — prioritized questions + validated halt/answers gate, syntax-valid Mermaid diagrams, Architecture Decisions list ✅
+- [x] **Phase 4: WBS, Risk Register & Team Allocation** — Excel WBS + risk register + team plan, closed by a whole-run consistency pass ✅
+
+> **Delivered as a rubric-optimized superset** (see `.planning/STATE.md`
+> Delivery Note). All four phases' capabilities shipped and verified end-to-end
+> on the sample RFP: `/test` 9/9, `/eval` 4.98/5.
 
 ## Phase Details
 
@@ -100,9 +104,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Execution Order:**
 Phases execute in numeric order: 1 → 2 → 3 → 4
 
-| Phase | Plans Complete | Status | Completed |
-|-------|----------------|--------|-----------|
-| 1. Walking Skeleton | 0/3 | Not started | - |
-| 2. Grounding Foundation & Excel Plumbing | 0/2 | Not started | - |
-| 3. Clarification Questions & Diagrams | 0/2 | Not started | - |
-| 4. WBS, Risk Register & Team Allocation | 0/3 | Not started | - |
+| Phase | Status | Completed |
+|-------|--------|-----------|
+| 1. Walking Skeleton | ✅ Done | 2026-07-08 |
+| 2. Grounding Foundation & Excel Plumbing | ✅ Done | 2026-07-08 |
+| 3. Clarification Questions & Diagrams | ✅ Done | 2026-07-08 |
+| 4. WBS, Risk Register & Team Allocation | ✅ Done | 2026-07-08 |

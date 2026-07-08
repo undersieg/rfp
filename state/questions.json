@@ -1,0 +1,12 @@
+[
+  {"id": "Q-01", "theme": "integrations", "priority": "P1", "why": "[architecture]", "text": "What is the actual RetailOne POS integration interface, and can it call an external personalization service synchronously within checkout?"},
+  {"id": "Q-02", "theme": "performance", "priority": "P1", "why": "[estimate]", "text": "Read/write split and POS-vs-app/web mix behind '8,000 transactions/min at peak'?"},
+  {"id": "Q-03", "theme": "performance", "priority": "P1", "why": "[architecture]", "text": "Target RTO and RPO for disaster recovery?"},
+  {"id": "Q-05", "theme": "data-migration", "priority": "P1", "why": "[risk]", "text": "Source system, data format, and assessed data quality of the ~4.2M member records?"},
+  {"id": "Q-07", "theme": "scope", "priority": "P1", "why": "[scope]", "text": "Minimum pilot scope for the mid-Nov 2026 Poland launch (stores, channels, personalization in or out)?"},
+  {"id": "Q-06", "theme": "commercial", "priority": "P2", "why": "[estimate]", "text": "Indicative budget range or target TCO envelope?"},
+  {"id": "Q-08", "theme": "compliance", "priority": "P2", "why": "[risk]", "text": "Compliance obligations beyond GDPR (PCI-DSS, local rules) and is Azure-EU mandated or preferred?"},
+  {"id": "Q-09", "theme": "integrations", "priority": "P2", "why": "[scope]", "text": "Client-side owners and test environments for SAP Commerce, Salesforce MC, SAP S/4HANA?"},
+  {"id": "Q-10", "theme": "scope", "priority": "P2", "why": "[scope]", "text": "Is the loyalty rules model fixed or must the engine be fully staff-configurable from launch?"},
+  {"id": "Q-04", "theme": "commercial", "priority": "P3", "why": "[estimate]", "text": "Expected support hours and SLA severity targets for the >=12-month operations period?"}
+]

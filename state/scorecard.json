@@ -1,0 +1,34 @@
+{
+  "total": 4.977,
+  "engineering": {
+    "score": 5.0,
+    "MeasurementQuality": 5.0,
+    "ArchitectureQuality": 5.0,
+    "Reusability": 5.0,
+    "EfficiencyAndAutonomy": 5.0
+  },
+  "human": {
+    "score": 4.97,
+    "BusinessUsefulness": 5.0,
+    "RfpFit": 4.89,
+    "Correctness": 5.0,
+    "QuestionsAndAssumptions": 5.0
+  },
+  "ai": {
+    "score": 4.93,
+    "CompletenessAndDepth": 5.0,
+    "GroundingAndRfpFaithfulness": 5.0,
+    "HallucinationControl": 5.0,
+    "QuestionQuality": 5.0,
+    "InternalConsistency": 4.67
+  },
+  "signals": {
+    "deliverables_present": 8,
+    "provenance_tags": 99,
+    "rfp_citations": 84,
+    "p1_questions": 9,
+    "question_topics": 9,
+    "arch_components": 12,
+    "components_mapped": 11
+  }
+}

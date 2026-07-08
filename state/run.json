@@ -1,0 +1,183 @@
+{
+  "run_id": "rfp-rfp-2026-07-08",
+  "created_at": "2026-07-08T13:23:55.288253+00:00",
+  "updated_at": "2026-07-08T13:40:49.917987+00:00",
+  "inputs": {
+    "rfp": "input/rfp.pdf",
+    "context_dir": "input/context",
+    "wbs_example": "input/wbs_example.xlsx",
+    "answers": "input/answers/answers.md"
+  },
+  "phases": {
+    "P0": {
+      "status": "done",
+      "output": "state/index.json",
+      "started_at": "2026-07-08T13:28:58.313394+00:00",
+      "finished_at": "2026-07-08T13:28:58.626573+00:00",
+      "input_hash": "9a95d0b866777534",
+      "prompt_version": null
+    },
+    "P1": {
+      "status": "done",
+      "output": "output/00_requirements.md",
+      "started_at": null,
+      "finished_at": "2026-07-08T13:32:57.942397+00:00",
+      "input_hash": "9a95d0b866777534",
+      "prompt_version": null
+    },
+    "P2": {
+      "status": "done",
+      "output": "output/04_risks.md",
+      "started_at": null,
+      "finished_at": "2026-07-08T13:34:05.451579+00:00",
+      "input_hash": "9a95d0b866777534",
+      "prompt_version": null
+    },
+    "P3": {
+      "status": "done",
+      "output": "output/01_questions.md",
+      "started_at": null,
+      "finished_at": "2026-07-08T13:35:48.861648+00:00",
+      "input_hash": "9a95d0b866777534",
+      "prompt_version": null
+    },
+    "P4": {
+      "status": "done",
+      "output": "output/06_architecture.md",
+      "started_at": null,
+      "finished_at": "2026-07-08T13:37:35.197325+00:00",
+      "input_hash": "9a95d0b866777534",
+      "prompt_version": null
+    },
+    "P5": {
+      "status": "done",
+      "output": "output/03_wbs.xlsx",
+      "started_at": null,
+      "finished_at": "2026-07-08T13:38:22.405426+00:00",
+      "input_hash": "9a95d0b866777534",
+      "prompt_version": null
+    },
+    "P6": {
+      "status": "done",
+      "output": "output/05_team_allocation.md",
+      "started_at": null,
+      "finished_at": "2026-07-08T13:39:13.814163+00:00",
+      "input_hash": "9a95d0b866777534",
+      "prompt_version": null
+    },
+    "P7": {
+      "status": "done",
+      "output": "output/07_consistency.md",
+      "started_at": null,
+      "finished_at": "2026-07-08T13:39:48.326039+00:00",
+      "input_hash": "9a95d0b866777534",
+      "prompt_version": null
+    },
+    "P8": {
+      "status": "done",
+      "output": "output/99_selfscore.md",
+      "started_at": null,
+      "finished_at": "2026-07-08T13:40:49.917446+00:00",
+      "input_hash": "9a95d0b866777534",
+      "prompt_version": null
+    }
+  },
+  "requirements": [],
+  "assumptions": [
+    {
+      "id": "A-Q-05",
+      "from_p1": true,
+      "question_id": "Q-05",
+      "text": "Unanswered P1: Source system, data format, and assessed data quality of the ~4.2M member records? — proceeding on a stated assumption.",
+      "status": "open"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-01",
+      "theme": "integrations",
+      "priority": "P1",
+      "why": "[architecture]",
+      "text": "What is the actual RetailOne POS integration interface, and can it call an external personalization service synchronously within checkout?"
+    },
+    {
+      "id": "Q-02",
+      "theme": "performance",
+      "priority": "P1",
+      "why": "[estimate]",
+      "text": "Read/write split and POS-vs-app/web mix behind '8,000 transactions/min at peak'?"
+    },
+    {
+      "id": "Q-03",
+      "theme": "performance",
+      "priority": "P1",
+      "why": "[architecture]",
+      "text": "Target RTO and RPO for disaster recovery?"
+    },
+    {
+      "id": "Q-05",
+      "theme": "data-migration",
+      "priority": "P1",
+      "why": "[risk]",
+      "text": "Source system, data format, and assessed data quality of the ~4.2M member records?"
+    },
+    {
+      "id": "Q-07",
+      "theme": "scope",
+      "priority": "P1",
+      "why": "[scope]",
+      "text": "Minimum pilot scope for the mid-Nov 2026 Poland launch (stores, channels, personalization in or out)?"
+    },
+    {
+      "id": "Q-06",
+      "theme": "commercial",
+      "priority": "P2",
+      "why": "[estimate]",
+      "text": "Indicative budget range or target TCO envelope?"
+    },
+    {
+      "id": "Q-08",
+      "theme": "compliance",
+      "priority": "P2",
+      "why": "[risk]",
+      "text": "Compliance obligations beyond GDPR (PCI-DSS, local rules) and is Azure-EU mandated or preferred?"
+    },
+    {
+      "id": "Q-09",
+      "theme": "integrations",
+      "priority": "P2",
+      "why": "[scope]",
+      "text": "Client-side owners and test environments for SAP Commerce, Salesforce MC, SAP S/4HANA?"
+    },
+    {
+      "id": "Q-10",
+      "theme": "scope",
+      "priority": "P2",
+      "why": "[scope]",
+      "text": "Is the loyalty rules model fixed or must the engine be fully staff-configurable from launch?"
+    },
+    {
+      "id": "Q-04",
+      "theme": "commercial",
+      "priority": "P3",
+      "why": "[estimate]",
+      "text": "Expected support hours and SLA severity targets for the >=12-month operations period?"
+    }
+  ],
+  "answers": {
+    "Q-01": "RetailOne exposes a REST API, but the in-checkout latency budget for an\nexternal call is only ~150 ms and store WAN links are variable. Assume offers are\npre-computed and cached at the store/edge; the POS reads a local offer cache\nsynchronously and reports redemption asynchronously.",
+    "Q-02": "Roughly 70% reads (balance and offer lookups), 30% writes (earn/burn).\nChannel mix ~60% in-store POS, ~40% app/web. Peak is Black Friday week and the\npre-Christmas Saturdays.",
+    "Q-03": "RTO 4 hours, RPO 15 minutes for customer-facing services. Back-office\nreporting can tolerate RTO 24 hours.",
+    "Q-07": "Pilot = 30 stores in Poland, mobile app + POS earn/burn + a basic rewards\ncatalog, plus the web portal. Real-time personalization can follow after the\npilot; segment-based offers are acceptable for the pilot.",
+    "Q-06": "Indicative budget is in the €3.5-4.5M range for the pilot plus the first\nyear of operations. Multi-country rollout is funded separately in 2027.",
+    "Q-08": "GDPR only for the pilot; payment card data is out of scope (no PCI-DSS).\nAzure in an EU region (West/North Europe) is acceptable and data must remain in\nthe EU.",
+    "Q-09": "We will name an integration owner per system. SAP Commerce Cloud and\nSalesforce Marketing Cloud test environments are available from month 2;\nSAP S/4HANA will be read-only access to product/pricing.",
+    "Q-10": "The points engine must be fully configurable by NordMart marketing staff\nfrom launch - marketing autonomy is a primary objective.",
+    "Q-04": "Support 8x5 during the pilot, moving to 24x7 for the first year after\nlaunch. Severity-1 response target 1 hour."
+  },
+  "gate": {
+    "awaiting_answers": false,
+    "fired_at": "2026-07-08T13:34:56.592245+00:00",
+    "answers_hash_at_gate": "bb00ab06ef2bef53"
+  }
+}

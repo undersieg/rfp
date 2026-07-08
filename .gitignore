@@ -1,0 +1,8 @@
+*.pyc
+__pycache__/
+.venv/
+runs/
+state/AWAITING_ANSWERS
+.DS_Store
+
+# output/ and state/*.json are committed as demo evidence of a full run

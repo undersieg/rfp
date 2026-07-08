@@ -1,0 +1,40 @@
+graph TB
+    subgraph Customers
+        C1[Shopper - Mobile App]
+        C2[Shopper - Web Portal]
+        C3[Cashier - Store POS]
+    end
+    subgraph Platform["NordMart Loyalty Platform (Azure EU)"]
+        GW[API Gateway]
+        ID[Customer Identity Service]
+        ENG[Loyalty Points Engine]
+        PERS[Personalization Service]
+        EDGE[Edge Offer Cache]
+        CON[Campaign and Rules Console]
+        REP[Reporting and Analytics]
+        INT[Integration Layer]
+    end
+    subgraph ClientSystems["Existing NordMart Systems"]
+        POS[RetailOne POS]
+        SAPC[SAP Commerce Cloud]
+        SFMC[Salesforce Marketing Cloud]
+        S4[SAP S/4HANA]
+    end
+    M[Marketing Staff]
+
+    C1 --> GW
+    C2 --> GW
+    C3 --> EDGE
+    M --> CON
+    GW --> ID
+    GW --> ENG
+    ENG --> PERS
+    PERS --> EDGE
+    EDGE -. async redemption .-> ENG
+    CON --> ENG
+    ENG --> REP
+    INT --> POS
+    INT --> SAPC
+    INT --> SFMC
+    INT --> S4
+    ENG --> INT

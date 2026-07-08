@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant POS as Store POS
+    participant EDGE as Edge Offer Cache
+    participant ENG as Loyalty Points Engine
+    participant PERS as Personalization Service
+    participant BUS as Service Bus (queue)
+
+    Note over PERS,EDGE: Nightly / near-real-time pre-compute
+    PERS->>EDGE: Push pre-computed offers per member/segment
+    Note over POS,EDGE: Checkout (sync, <200ms p95)
+    POS->>EDGE: Lookup offer for member (local, fast)
+    EDGE-->>POS: Offer decision
+    POS->>BUS: Publish earn/redeem event (async)
+    BUS->>ENG: Deliver event
+    ENG->>ENG: Apply earn/burn rules, update balance
+    ENG-->>PERS: Feed purchase history for next compute
