@@ -16,10 +16,23 @@ HallucinationControl).
 
 An unsourced business, technical, or organizational claim is a **defect**.
 
+## Graph audit → provenance
+
+The knowledge graph carries an honest audit trail; let it drive the tag:
+
+- Graph node/edge marked **EXTRACTED** (stated in the source) → RFP-sourced
+  `[RFP §… p.…]` — confirm the exact span with `src.retrieval` before citing.
+- Graph node/edge marked **INFERRED** or **AMBIGUOUS** → treat as `[assumption]`
+  (or flag as uncertain). Never present an INFERRED/AMBIGUOUS graph fact as an
+  RFP fact. Quote `source_location` from the graph when citing a specific fact.
+
 ## Rules
 
-1. **Ground before you write.** Pull evidence with
-   `.venv/bin/python -m src.retrieval "<question>"` and cite the returned
+1. **Ground before you write — graph first, then retrieval.** Start on the
+   knowledge graph: `graphify query "<question>"` for what-relates-to-what,
+   `graphify path "A" "B"` to trace a connection, `graphify explain "X"` for a
+   node — cite the graph's `source_location`. Then pull the exact quotable span
+   with `.venv/bin/python -m src.retrieval "<question>"` and cite the returned
    `[RFP §… p.…]`. Do not dump the whole PDF into context — query for what you need.
 2. **State missing information explicitly.** If the RFP does not say, write
    "Not specified in RFP" and either raise a clarification question (P3) or make

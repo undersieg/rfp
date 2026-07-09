@@ -50,9 +50,25 @@ deviations from the roadmap (recorded honestly):
 - **Local BM25 lexical index** is the grounding core (reliable, dep-light);
   **graphify** is available (installed) but demoted to an optional stretch, not a
   hard fail — chosen for reliability under the few-hours constraint.
+  **[SUPERSEDED 2026-07-09 — see "Correction" note below: graphify re-elevated to
+  the mandatory P0 first step / hard dependency; BM25 kept as a complement.]**
 
 All four roadmap phases' capabilities are delivered (see ROADMAP). Result:
 `/test` 9/9 green, deterministic `/eval` = **4.98 / 5**.
+
+## Correction (2026-07-09) — graphify re-elevated to mandatory (quick task 260709-hr0)
+
+The 2026-07-08 decision that demoted graphify to an optional stretch is **reversed**.
+graphify is now the **MANDATORY P0 first step and a hard dependency** (matching
+CLAUDE.md and REQUIREMENTS.md GRAPH-01..04): P0 runs `/graphify` in-session (keyless)
+to build `graphify-out/graph.json` and **stops the run on a missing/failed/empty
+graph — no silent fallback**. It is wired into the grounding of every phase (P1–P8)
+via `graphify query`/`path`/`explain` with the EXTRACTED→`[RFP §…]`,
+INFERRED/AMBIGUOUS→`[assumption]` audit mapping (see `prompts/grounding.md`).
+The **BM25 index is retained as the complementary full-text layer** — it still
+supplies the exact `[RFP §… p.…]` spans citations and tests depend on; it is no
+longer the sole grounding core. Scope of the change: prompts + command files + this
+note only; no `src/*.py` changed.
 
 ## Performance Metrics
 
@@ -99,6 +115,12 @@ None yet.
 
 - Phase 1 (PDF ingestion): confirm the native Read page threshold against a real 50–100pp RFP and pick the exact chunking threshold — smoke-test early.
 - REQUIREMENTS.md header previously stated "34 total" v1 requirements; the actual enumerated count is 37. Traceability and coverage counts corrected to 37.
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260709-hr0 | Make graphify mandatory and wire into pipeline steps | 2026-07-09 | _(uncommitted — awaiting review)_ | [260709-hr0-make-graphify-mandatory-and-wire-into-pi](./quick/260709-hr0-make-graphify-mandatory-and-wire-into-pi/) |
 
 ## Deferred Items
 

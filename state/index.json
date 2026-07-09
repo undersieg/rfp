@@ -1,8 +1,8 @@
 {
-  "source": "RFP_All-in-One_anonymized.pdf",
-  "total_pages": 32,
-  "pages_read": 32,
-  "n_chunks": 140,
+  "source": "input/ear_rfp.md",
+  "total_pages": 35,
+  "pages_read": 35,
+  "n_chunks": 82,
   "scanned_warning": false,
   "sections": [
     "(preamble)",

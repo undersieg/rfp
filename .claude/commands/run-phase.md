@@ -16,13 +16,13 @@ Runs exactly the phase named in `$1` (e.g. `P4`). Does not advance to the next p
    ```
    If the target phase's predecessors are not `done`, tell the user and stop (except when re-running a phase deliberately).
 2. Read `prompts/grounding.md`, then read the phase prompt `prompts/p<n>.v1.md` and follow it exactly.
-3. **Ground everything.** Pull RFP evidence with `.venv/bin/python -m src.retrieval "<query>"` and cite `[RFP §<section> p.<page>]`. Every material claim carries exactly one tag: `[RFP §x] [assumption] [trend] [insight] [architect-rec]`.
+3. **Ground everything — graph first.** Query the knowledge graph via `graphify query`/`graphify path`/`graphify explain` (cite `source_location`; EXTRACTED→RFP-sourced, INFERRED/AMBIGUOUS→`[assumption]`), then pull the exact span with `.venv/bin/python -m src.retrieval "<query>"` and cite `[RFP §<section> p.<page>]`. Every material claim carries exactly one tag: `[RFP §x] [assumption] [trend] [insight] [architect-rec]`. (The graph is built in P0 — if `graphify-out/graph.json` is missing, run P0 first.)
 4. **Cross-check** (P1,P2,P4,P5,P6): dispatch relevant viewpoints via Task (`architect`, `skeptic`, `dm`, `client-proxy`) then `reconciler`; apply only surviving claims; re-ground or demote any skeptic-flagged unsourced claim.
 5. Write the phase output:
 
    | Phase | Prompt | Output | Controller |
    |-------|--------|--------|------------|
-   | P0 | (controller) | state/index.json | `controller ingest` |
+   | P0 | (graphify + controller) | graphify-out/graph.json + state/index.json | `graphify <rfp>` (mandatory, hard-fail on missing/empty) + `controller ingest` |
    | P1 | prompts/p1.v1.md | output/00_requirements.md | `phase-done P1 --output output/00_requirements.md` |
    | P2 | prompts/p2.v1.md | output/04_risks.md | `phase-done P2 --output output/04_risks.md` |
    | P3 | prompts/p3.v1.md | output/01_questions.md | `load-questions state/questions.json` + `gate-fire` (NO phase-done) |

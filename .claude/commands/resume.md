@@ -28,7 +28,7 @@ This folds `input/answers/answers.md` into state, marks P3 done, clears the gate
 
 ## 3. Continue P4→P8
 
-Run the remaining phases in order using the phase recipe from `/run` (read `prompts/grounding.md` + each `prompts/p<n>.v1.md`, ground via `src.retrieval`, cross-check with viewpoints + `reconciler`, write output, `phase-done`, then AskUserQuestion Approve/Revise/Redo):
+Run the remaining phases in order using the phase recipe from `/run` (read `prompts/grounding.md` + each `prompts/p<n>.v1.md`, ground via `graphify query`/`graphify path`/`graphify explain` + `src.retrieval`, cross-check with viewpoints + `reconciler`, write output, `phase-done`, then AskUserQuestion Approve/Revise/Redo):
 
 - P4 → output/06_architecture.md + output/02_diagrams/*.mmd
 - P5 → state/wbs.json → `src.write_wbs` → output/03_wbs.xlsx

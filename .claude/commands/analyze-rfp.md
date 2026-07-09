@@ -13,6 +13,16 @@ Full RFP analysis. This is the named entry point; it runs **exactly the same pip
 
 - `$1` = RFP PDF (required). `$2` = optional client notes. `$3` = optional sample WBS xlsx.
 
+**★ MANDATORY FIRST — build the knowledge graph (hard dependency, no silent fallback) ★** Run the `graphify` CLI on the RFP (append the client notes path too if `$2` is given — graphify merges paths) to build `graphify-out/graph.json`:
+
+```bash
+graphify "$1"
+```
+
+If `graphify` is missing, fails, or produces an **empty graph** (0-node "Graph is empty"), **STOP** and report the plain-language cause + one suggested fix. Do NOT ingest or run any phase without a non-empty graph.
+
+Then build the complementary BM25 retrieval index:
+
 ```bash
 .venv/bin/python -m src.controller init --rfp "$1" --wbs-example "${3:-input/wbs_example.xlsx}"
 .venv/bin/python -m src.controller ingest
@@ -22,7 +32,7 @@ If ingest warns the RFP looks scanned/image-only, tell the user before proceedin
 
 ## 2. Run P1 → P3 (grounded, checkpointed)
 
-For each of P1 (requirements → output/00_requirements.md), P2 (risks → output/04_risks.md), P3 (questions → output/01_questions.md): read `prompts/grounding.md` + `prompts/p<n>.v1.md`, ground every claim via `.venv/bin/python -m src.retrieval "<query>"` cited `[RFP §<section> p.<page>]`, cross-check with the `architect`/`skeptic`/`dm`/`client-proxy` viewpoints and `reconciler` (re-ground or demote any unsourced claim), write the output, `phase-done`, then **AskUserQuestion → Approve / Revise / Redo**.
+For each of P1 (requirements → output/00_requirements.md), P2 (risks → output/04_risks.md), P3 (questions → output/01_questions.md): read `prompts/grounding.md` + `prompts/p<n>.v1.md`, ground every claim via `graphify query`/`graphify path`/`graphify explain` (cite `source_location`) + `.venv/bin/python -m src.retrieval "<query>"` cited `[RFP §<section> p.<page>]`, cross-check with the `architect`/`skeptic`/`dm`/`client-proxy` viewpoints and `reconciler` (re-ground or demote any unsourced claim), write the output, `phase-done`, then **AskUserQuestion → Approve / Revise / Redo**.
 
 ## 3. ★ P3 HALT GATE — STOP ★
 

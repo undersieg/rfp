@@ -10,7 +10,17 @@ Runs P0→P8 in order from wherever state currently is. **Stops dead at the P3 h
 
 ## 0. Setup (only if an RFP arg is given)
 
-If `$1` is a path to an RFP PDF, initialize and ingest first:
+If `$1` is a path to an RFP PDF, build the knowledge graph FIRST, then initialize and ingest:
+
+**★ MANDATORY — build the graph (hard dependency, no silent fallback) ★** Run the `graphify` CLI on the RFP to build `graphify-out/graph.json`:
+
+```bash
+graphify "$1"
+```
+
+If `graphify` is missing, fails, or produces an **empty graph** (0-node "Graph is empty"), **STOP** — report the plain-language cause + one suggested fix. Do NOT ingest or run any phase without a non-empty graph.
+
+Then the BM25 retrieval index (the complementary full-text layer):
 
 ```bash
 .venv/bin/python -m src.controller init --rfp "$1" --wbs-example input/wbs_example.xlsx
@@ -35,7 +45,7 @@ Run each pending phase in order using the phase recipe below. Skip phases alread
 
 For each phase P in {P0,P1,P2,P3,P4,P5,P6,P7,P8}:
 
-1. Read `prompts/p<n>.v1.md` and follow it exactly. Ground every claim: pull RFP evidence with `.venv/bin/python -m src.retrieval "<query>"` and cite `[RFP §<section> p.<page>]`. Untagged claims are defects — use `[RFP §x] [assumption] [trend] [insight] [architect-rec]`.
+1. Read `prompts/p<n>.v1.md` and follow it exactly. Ground every claim: query the graph first via `graphify query`/`graphify path`/`graphify explain` (cite `source_location`; EXTRACTED→RFP-sourced, INFERRED/AMBIGUOUS→`[assumption]`), then pull the exact span with `.venv/bin/python -m src.retrieval "<query>"` and cite `[RFP §<section> p.<page>]`. Untagged claims are defects — use `[RFP §x] [assumption] [trend] [insight] [architect-rec]`.
 2. **Cross-check (substantive phases P1,P2,P4,P5,P6):** dispatch the relevant viewpoints with the Task tool — `architect`, `skeptic`, `dm`, `client-proxy` — then `reconciler`. Apply only surviving claims. A skeptic-flagged unsourced claim is re-grounded via retrieval or demoted to `[assumption]`; never shipped untagged.
 3. Write the phase output file (table below).
 4. Mark done: `.venv/bin/python -m src.controller phase-done P<n> --output <file>` — **except P3** (see gate below).
@@ -46,7 +56,7 @@ For each phase P in {P0,P1,P2,P3,P4,P5,P6,P7,P8}:
 
 | Phase | Prompt | Output |
 |-------|--------|--------|
-| P0 ingest | (controller ingest) | state/index.json |
+| P0 ingest | graphify graph build (mandatory, hard-fail) + controller ingest | graphify-out/graph.json + state/index.json |
 | P1 requirements | prompts/p1.v1.md | output/00_requirements.md |
 | P2 risks | prompts/p2.v1.md | output/04_risks.md |
 | P3 questions | prompts/p3.v1.md | output/01_questions.md |
