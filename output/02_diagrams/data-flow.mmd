@@ -1,16 +1,56 @@
-sequenceDiagram
-    participant POS as Store POS
-    participant EDGE as Edge Offer Cache
-    participant ENG as Loyalty Points Engine
-    participant PERS as Personalization Service
-    participant BUS as Service Bus (queue)
+%% Data-flow diagram — All-In-One Platform (request path + key data)
+flowchart LR
+    U["Employee / Employer"]
 
-    Note over PERS,EDGE: Nightly / near-real-time pre-compute
-    PERS->>EDGE: Push pre-computed offers per member/segment
-    Note over POS,EDGE: Checkout (sync, <200ms p95)
-    POS->>EDGE: Lookup offer for member (local, fast)
-    EDGE-->>POS: Offer decision
-    POS->>BUS: Publish earn/redeem event (async)
-    BUS->>ENG: Deliver event
-    ENG->>ENG: Apply earn/burn rules, update balance
-    ENG-->>PERS: Feed purchase history for next compute
+    subgraph Edge["Edge"]
+        CDN["CDN (Azure Front Door + WAF)"]
+    end
+
+    subgraph Front["Front end"]
+        UWA["User Web App"]
+        CWA["Client Web App"]
+        MWF["My App Web Frames"]
+        CSB["CS/Sales Backoffice"]
+    end
+
+    subgraph Platform["Backend (Azure PaaS)"]
+        APIGW["API Gateway"]
+        SSO["SAML SSO"]
+        OB["Orchestration Backend"]
+        AW["Async Worker"]
+        REDIS["Redis Cache"]
+        PDS[("Portal Data Store")]
+        BLOB[("Blob Storage")]
+        NS["Notification Service"]
+        AUD["Audit & Logging"]
+        IA["Integration Adapters"]
+    end
+
+    IDP["Connect/ERC IdP"]
+    ERONE["ERONE (master)"]
+    CMS["Contentful CMS"]
+    INFO["InfoBip"]
+
+    U -->|"HTTPS"| CDN
+    CDN --> UWA
+    CDN --> CWA
+    CDN --> MWF
+    UWA -->|"API calls"| APIGW
+    CWA --> APIGW
+    MWF --> APIGW
+    APIGW -->|"SAML assertion"| SSO
+    SSO <-->|"federated login"| IDP
+    APIGW --> OB
+    CSB --> APIGW
+    OB -->|"cached read models"| REDIS
+    OB -->|"portal state / audit"| PDS
+    OB -->|"vouchers / invoices / uploads"| BLOB
+    OB -->|"content"| CMS
+    OB --> AUD
+    OB -->|"order / benefit ops"| IA
+    OB -->|"recurring loads / imports"| AW
+    AW --> IA
+    IA <-->|"system of record"| ERONE
+    OB -->|"send email/SMS"| NS
+    NS --> INFO
+    REDIS -. "degraded-mode reads" .-> OB

@@ -1,9 +1,9 @@
 {
-  "run_id": "rfp-rfp-2026-07-08",
-  "created_at": "2026-07-08T13:23:55.288253+00:00",
-  "updated_at": "2026-07-08T13:40:49.917987+00:00",
+  "run_id": "rfp-rfp-all-in-one-anonymized-2026-07-08",
+  "created_at": "2026-07-08T14:00:32.817867+00:00",
+  "updated_at": "2026-07-08T16:56:39.288963+00:00",
   "inputs": {
-    "rfp": "input/rfp.pdf",
+    "rfp": "RFP_All-in-One_anonymized.pdf",
     "context_dir": "input/context",
     "wbs_example": "input/wbs_example.xlsx",
     "answers": "input/answers/answers.md"
@@ -12,172 +12,268 @@
     "P0": {
       "status": "done",
       "output": "state/index.json",
-      "started_at": "2026-07-08T13:28:58.313394+00:00",
-      "finished_at": "2026-07-08T13:28:58.626573+00:00",
-      "input_hash": "9a95d0b866777534",
+      "started_at": "2026-07-08T14:00:32.865315+00:00",
+      "finished_at": "2026-07-08T14:00:34.864975+00:00",
+      "input_hash": "f616ee1e778414a3",
       "prompt_version": null
     },
     "P1": {
       "status": "done",
       "output": "output/00_requirements.md",
       "started_at": null,
-      "finished_at": "2026-07-08T13:32:57.942397+00:00",
-      "input_hash": "9a95d0b866777534",
+      "finished_at": "2026-07-08T14:14:28.497223+00:00",
+      "input_hash": "f616ee1e778414a3",
       "prompt_version": null
     },
     "P2": {
       "status": "done",
       "output": "output/04_risks.md",
       "started_at": null,
-      "finished_at": "2026-07-08T13:34:05.451579+00:00",
-      "input_hash": "9a95d0b866777534",
+      "finished_at": "2026-07-08T14:22:05.763116+00:00",
+      "input_hash": "f616ee1e778414a3",
       "prompt_version": null
     },
     "P3": {
       "status": "done",
       "output": "output/01_questions.md",
       "started_at": null,
-      "finished_at": "2026-07-08T13:35:48.861648+00:00",
-      "input_hash": "9a95d0b866777534",
+      "finished_at": "2026-07-08T14:43:51.413709+00:00",
+      "input_hash": "f616ee1e778414a3",
       "prompt_version": null
     },
     "P4": {
       "status": "done",
       "output": "output/06_architecture.md",
       "started_at": null,
-      "finished_at": "2026-07-08T13:37:35.197325+00:00",
-      "input_hash": "9a95d0b866777534",
+      "finished_at": "2026-07-08T15:40:09.194464+00:00",
+      "input_hash": "f616ee1e778414a3",
       "prompt_version": null
     },
     "P5": {
       "status": "done",
       "output": "output/03_wbs.xlsx",
       "started_at": null,
-      "finished_at": "2026-07-08T13:38:22.405426+00:00",
-      "input_hash": "9a95d0b866777534",
+      "finished_at": "2026-07-08T16:04:59.488262+00:00",
+      "input_hash": "f616ee1e778414a3",
       "prompt_version": null
     },
     "P6": {
       "status": "done",
       "output": "output/05_team_allocation.md",
       "started_at": null,
-      "finished_at": "2026-07-08T13:39:13.814163+00:00",
-      "input_hash": "9a95d0b866777534",
+      "finished_at": "2026-07-08T16:09:19.322028+00:00",
+      "input_hash": "f616ee1e778414a3",
       "prompt_version": null
     },
     "P7": {
       "status": "done",
       "output": "output/07_consistency.md",
       "started_at": null,
-      "finished_at": "2026-07-08T13:39:48.326039+00:00",
-      "input_hash": "9a95d0b866777534",
+      "finished_at": "2026-07-08T16:43:34.194073+00:00",
+      "input_hash": "f616ee1e778414a3",
       "prompt_version": null
     },
     "P8": {
       "status": "done",
       "output": "output/99_selfscore.md",
       "started_at": null,
-      "finished_at": "2026-07-08T13:40:49.917446+00:00",
-      "input_hash": "9a95d0b866777534",
+      "finished_at": "2026-07-08T16:56:39.288076+00:00",
+      "input_hash": "f616ee1e778414a3",
       "prompt_version": null
     }
   },
   "requirements": [],
   "assumptions": [
     {
-      "id": "A-Q-05",
-      "from_p1": true,
-      "question_id": "Q-05",
-      "text": "Unanswered P1: Source system, data format, and assessed data quality of the ~4.2M member records? — proceeding on a stated assumption.",
-      "status": "open"
+      "id": "A-P1-01",
+      "from_p1": false,
+      "phase": "P1",
+      "status": "open",
+      "text": "GDPR applies to the platform (German/EU employee benefit + banking data). RFP names \"ISO & data privacy\" [RFP §4.4.IV.c p.17] but does not name GDPR explicitly; assumed as the governing privacy regime."
+    },
+    {
+      "id": "A-P1-02",
+      "from_p1": false,
+      "phase": "P1",
+      "status": "open",
+      "text": "New platform is hosted on Azure PaaS [RFP §6.3 p.26]; legacy operating systems remain on DXC Private Cloud [RFP glossary p.5]. Assumed no All-in-One component is mandated onto DXC — to confirm (see Gap 13)."
+    },
+    {
+      "id": "A-P4-01",
+      "phase": "P4",
+      "status": "open",
+      "text": "MVP fulfillment/charging path: in MVP, All-in-One reaches card/bank/e-code fulfillment (CMO/PPS/Comcard/E-Code/Pacasso) THROUGH ERONE for its small-client base; direct adapters to those systems are Phase 2. Client confirmed only ERONE for MVP + Salesforce Phase 2."
+    },
+    {
+      "id": "A-P4-02",
+      "phase": "P4",
+      "status": "open",
+      "text": "RTO <= 4h, RPO <= 1h for critical services are our proposed objectives; client confirmed only 99.5% availability and 15/30 rps, not RTO/RPO."
+    },
+    {
+      "id": "A-P4-03",
+      "phase": "P4",
+      "status": "open",
+      "text": "Role model admin+user (client answer) satisfies MVP; per-employee delegation (FR-25) requires a delegated client-admin role and is deferred/needs role extension to confirm."
+    },
+    {
+      "id": "A-P4-04",
+      "phase": "P4",
+      "status": "open",
+      "text": "Card/payment data is mastered in CMO/PPS/Comcard (RFP glossary); All-in-One stores no PAN. ERONE is treated as domain master for user/client/benefit/wallet/order/invoice; the client answer \"ERONE for all\" is refined by this delegation."
     }
   ],
   "questions": [
     {
       "id": "Q-01",
-      "theme": "integrations",
+      "theme": "Scope & MVP",
       "priority": "P1",
-      "why": "[architecture]",
-      "text": "What is the actual RetailOne POS integration interface, and can it call an external personalization service synchronously within checkout?"
+      "text": "The MVP is stated as 90% of the full backlog, but the backlog itself is not attached. Can you share the product backlog / user-story list that defines the MVP?",
+      "why": "No backlog behind the 90% claim [RFP §5.4 p.24] — R-04; MVP scope is unbounded without it."
     },
     {
       "id": "Q-02",
-      "theme": "performance",
-      "priority": "P1",
-      "why": "[estimate]",
-      "text": "Read/write split and POS-vs-app/web mix behind '8,000 transactions/min at peak'?"
+      "theme": "Scope & MVP",
+      "priority": "P2",
+      "text": "What is explicitly out of MVP scope and deferred to Continuous Improvement (the remaining 10%)?",
+      "why": "Remaining 10% undefined [RFP §5.4 p.24]."
     },
     {
       "id": "Q-03",
-      "theme": "performance",
-      "priority": "P1",
-      "why": "[architecture]",
-      "text": "Target RTO and RPO for disaster recovery?"
-    },
-    {
-      "id": "Q-05",
-      "theme": "data-migration",
-      "priority": "P1",
-      "why": "[risk]",
-      "text": "Source system, data format, and assessed data quality of the ~4.2M member records?"
-    },
-    {
-      "id": "Q-07",
-      "theme": "scope",
-      "priority": "P1",
-      "why": "[scope]",
-      "text": "Minimum pilot scope for the mid-Nov 2026 Poland launch (stores, channels, personalization in or out)?"
-    },
-    {
-      "id": "Q-06",
-      "theme": "commercial",
+      "theme": "Scope & MVP",
       "priority": "P2",
-      "why": "[estimate]",
-      "text": "Indicative budget range or target TCO envelope?"
-    },
-    {
-      "id": "Q-08",
-      "theme": "compliance",
-      "priority": "P2",
-      "why": "[risk]",
-      "text": "Compliance obligations beyond GDPR (PCI-DSS, local rules) and is Azure-EU mandated or preferred?"
-    },
-    {
-      "id": "Q-09",
-      "theme": "integrations",
-      "priority": "P2",
-      "why": "[scope]",
-      "text": "Client-side owners and test environments for SAP Commerce, Salesforce MC, SAP S/4HANA?"
-    },
-    {
-      "id": "Q-10",
-      "theme": "scope",
-      "priority": "P2",
-      "why": "[scope]",
-      "text": "Is the loyalty rules model fixed or must the engine be fully staff-configurable from launch?"
+      "text": "Is the 'Expected start 2023-04-01' firm, and is 'Launch Q1 2024' a public go-live or a feature-complete milestone?",
+      "why": "Start stated as 'Expected'; milestone type unclear [RFP §3.3 p.13 / §5.4 p.24] — R-02."
     },
     {
       "id": "Q-04",
-      "theme": "commercial",
+      "theme": "Integrations",
+      "priority": "P1",
+      "text": "For each of the 14 named systems (Connect/ERC, Salesforce, CMO, PPS, Comcard, EDG, E-Code platform, User Referential, Pacasso, Maps, InfoBip, SAXO, Shop, Personio), can you provide interface specs / API docs, protocol, data model, and non-prod sandbox access?",
+      "why": "Integration contracts wholly undefined — largest cost driver [RFP glossary p.5-7 / §3.1 p.12] — R-01."
+    },
+    {
+      "id": "Q-05",
+      "theme": "Integrations",
+      "priority": "P1",
+      "text": "Which system is the authoritative system-of-record for each entity (user, company, card, benefit, transaction), given 'one unique system as master of the data' vs the need to 'synchronize with Salesforce'?",
+      "why": "Direct contradiction to resolve before design [RFP §6.3 p.26 / glossary p.6] — R-08."
+    },
+    {
+      "id": "Q-06",
+      "theme": "Integrations",
+      "priority": "P1",
+      "text": "What is the 'My [Global App]' technology stack, and what is the contract for embedding functionality via web frames (auth/session, versioning, release coupling)?",
+      "why": "Phase-1 depends on it; undefined [RFP §3.1 p.12 / §5.4 p.24] — R-10."
+    },
+    {
+      "id": "Q-07",
+      "theme": "Integrations",
+      "priority": "P1",
+      "text": "What identity protocol does Connect/ERC use (OIDC/SAML?), and how are social/HR logins (e.g. Personio) federated (MFA, session, provisioning)?",
+      "why": "Auth delegated to an existing IdP with no spec — Sprint-0 dependency [RFP glossary p.5-6 / §5.2-5.3] — R-11."
+    },
+    {
+      "id": "Q-08",
+      "theme": "Volumes & NFRs",
+      "priority": "P1",
+      "text": "What are the expected volumes — peak concurrent users, transactions/day, orders & loads, employee/client counts at launch and 3-year growth — to size the architecture and licences?",
+      "why": "No volumes/growth targets stated [RFP §2.2 p.10] — R-03."
+    },
+    {
+      "id": "Q-09",
+      "theme": "Volumes & NFRs",
+      "priority": "P1",
+      "text": "What availability/uptime target, RTO, RPO, and backup/retention policy must the platform meet?",
+      "why": "Absent despite financial data + 24/7 support + degraded mode [RFP §2.2 goal 9 p.10 / §6.3 p.26] — R-19."
+    },
+    {
+      "id": "Q-10",
+      "theme": "Volumes & NFRs",
+      "priority": "P2",
+      "text": "Does the '< 1 second maximum response' apply to all requests or specific page loads/API calls, and at what percentile and load level?",
+      "why": "Ceiling stated without scope/percentile [RFP §6.3 p.26] — R-12."
+    },
+    {
+      "id": "Q-11",
+      "theme": "Security & Compliance",
+      "priority": "P1",
+      "text": "Does All-in-One ever store or process cardholder data (PAN), or is that fully delegated to CMO/PPS — i.e. what is our PCI-DSS scope?",
+      "why": "Materially changes security architecture & cost; PCI not addressed in RFP [RFP glossary p.6 / §5.3 p.22] — R-07."
+    },
+    {
+      "id": "Q-12",
+      "theme": "Security & Compliance",
+      "priority": "P2",
+      "text": "Which certifications/regimes must we meet — ISO 27001? GDPR obligations, data residency (EU Azure region), DPA/DPO involvement?",
+      "why": "'ISO & data privacy' named without specifics [RFP §4.4.IV.c p.17] — R-09."
+    },
+    {
+      "id": "Q-13",
+      "theme": "Data & Migration",
+      "priority": "P2",
+      "text": "For Phase-2 migration of the legacy platforms (FMER/ERONE, UMER, ER1), what are the data volumes, data quality, mapping, and acceptable cutover/downtime window?",
+      "why": "Migration asserted 'seamless' but unquantified [RFP §5.4 p.24 / §2.1 p.9] — R-05."
+    },
+    {
+      "id": "Q-14",
+      "theme": "Data & Migration",
+      "priority": "P2",
+      "text": "Can you provide access to legacy-system SMEs and documentation, given FMER uses 'outdated technologies no longer supported' and UMER 'may lose support soon'?",
+      "why": "Knowledge-loss risk on brittle legacy interfaces [RFP §2.1 p.9] — R-06."
+    },
+    {
+      "id": "Q-15",
+      "theme": "Hosting",
+      "priority": "P2",
+      "text": "Are all new components on Azure PaaS, or do any run on the DXC Private Cloud, and what is the latency budget between them (given the <1s rule)?",
+      "why": "'Azure PaaS' vs DXC 'Private Cloud' ambiguity [RFP §6.3 p.26 / glossary p.5] — R-13."
+    },
+    {
+      "id": "Q-16",
+      "theme": "Commercial, Team & Run",
+      "priority": "P2",
+      "text": "What is the expected support/run model post-launch — 24/7 tiers, response SLAs, and the split between hand-over vs managed run?",
+      "why": "24/7 support required but staffing/ownership undefined [RFP §2.2 goal 9 p.10 / §4.4.II.b p.17] — R-16."
+    },
+    {
+      "id": "Q-17",
+      "theme": "Commercial, Team & Run",
       "priority": "P3",
-      "why": "[estimate]",
-      "text": "Expected support hours and SLA severity targets for the >=12-month operations period?"
+      "text": "Are the mandated tool licences (Contentful, Matomo Premium, Checkmarx, Azure DevOps, Jira, Confluence) client-provided, and who hosts/operates Matomo?",
+      "why": "Licence/hosting ownership affects cost [RFP §6.7-6.10 p.27-28] — R-17."
+    },
+    {
+      "id": "Q-18",
+      "theme": "Commercial, Team & Run",
+      "priority": "P3",
+      "text": "What client-side resources / RACI (Product Owner, SMEs, access provisioning to Azure/Jira, HR data via Personio) will be available, and on what timeline?",
+      "why": "Heavy client-side dependency, no RACI [RFP §6.10 p.28 / §5.4 p.24] — R-15."
     }
   ],
   "answers": {
-    "Q-01": "RetailOne exposes a REST API, but the in-checkout latency budget for an\nexternal call is only ~150 ms and store WAN links are variable. Assume offers are\npre-computed and cached at the store/edge; the POS reads a local offer cache\nsynchronously and reports redemption asynchronously.",
-    "Q-02": "Roughly 70% reads (balance and offer lookups), 30% writes (earn/burn).\nChannel mix ~60% in-store POS, ~40% app/web. Peak is Black Friday week and the\npre-Christmas Saturdays.",
-    "Q-03": "RTO 4 hours, RPO 15 minutes for customer-facing services. Back-office\nreporting can tolerate RTO 24 hours.",
-    "Q-07": "Pilot = 30 stores in Poland, mobile app + POS earn/burn + a basic rewards\ncatalog, plus the web portal. Real-time personalization can follow after the\npilot; segment-based offers are acceptable for the pilot.",
-    "Q-06": "Indicative budget is in the €3.5-4.5M range for the pilot plus the first\nyear of operations. Multi-country rollout is funded separately in 2027.",
-    "Q-08": "GDPR only for the pilot; payment card data is out of scope (no PCI-DSS).\nAzure in an EU region (West/North Europe) is acceptable and data must remain in\nthe EU.",
-    "Q-09": "We will name an integration owner per system. SAP Commerce Cloud and\nSalesforce Marketing Cloud test environments are available from month 2;\nSAP S/4HANA will be read-only access to product/pricing.",
-    "Q-10": "The points engine must be fully configurable by NordMart marketing staff\nfrom launch - marketing autonomy is a primary objective.",
-    "Q-04": "Support 8x5 during the pilot, moving to 24x7 for the first year after\nlaunch. Severity-1 response target 1 hour."
+    "Q-01": "(P1) Can you share the product backlog / user-story list behind \"MVP = 90% of the backlog\"?\nThe MVP backlog should be provided as a prioritized list of epics and user stories grouped by Users, Clients, Backoffice, integrations, reporting, security, and migration dependencies. For estimation purposes, the MVP should include only functionality required for the first production launch and exclude advanced optimization, automation, and non-critical reporting. Minimal MVP scope should cover core user registration/login, profile access, product or benefit visibility, basic ordering or wallet-related flows, client/company administration, backoffice user management, basic configuration, operational search, and basic reporting; advanced self-service, campaign management, and complex workflow automation can be deferred. \"Least complex\" Phase 1 customers are standard customers with one country, one business unit, standard products, limited customization, no bespoke pricing, no complex approval chain, no special legal setup, and no legacy migration dependency for go-live.",
+    "Q-02": "(P2) What is explicitly OUT of MVP scope (the remaining 10% → Continuous Improvement)?\nOut of MVP scope should be advanced analytics, advanced marketing automation, non-critical reports, complex customer variants, full historical migration, nice-to-have UX improvements, and integrations not required for the first launch. These items should be moved to a Continuous Improvement backlog.",
+    "Q-03": "(P2) Is the 2023-04-01 start firm, and is \"Launch Q1 2024\" a go-live or feature-complete milestone?\nThe start date should be treated as indicative until contract signature, team onboarding, environment access, and discovery are completed. \"Launch\" should mean production go-live after UAT, security validation, operational readiness, and business sign-off. A separate feature-complete milestone should happen before go-live.\n\n## Theme 2 — Integrations & System Landscape",
+    "Q-04": "(P1) Interface specs / API docs / protocol / sandbox access for the 14 named systems?\nInterface documentation and sandbox access should be provided during discovery or Sprint 0. Each integration should include API documentation, authentication method, data model, error handling, rate limits, test data, sandbox URL, ownership contact, and SLA. Missing documentation should be treated as an integration risk and estimated with a buffer.",
+    "Q-05": "(P1) Authoritative system-of-record per entity (user, company, card, benefit, transaction)?\nThe recommended model is single ownership per entity. Identity/user authentication should be mastered by Connect/ERC. CRM/client account data should be mastered by Salesforce or the existing client master system. Card, payment and transaction data should remain mastered by CMO/PPS/Comcard. Product/benefit catalog data should be mastered by the relevant product platform such as EDG/E-Code/SAXO. All-in-One should store only orchestration data, read models, user preferences, audit data, and workflow state unless explicitly agreed otherwise. All-in-One should follow a hybrid approach: it does not replace master systems but keeps its own database for portal-specific data, cached read models, workflow state, audit trail, permissions, configuration, and integration status.",
+    "Q-06": "(P1) \"My [Global App]\" tech stack + web-frame embedding contract (auth/session/versioning)?\nThe integration should be defined as a secure embedded web or micro-frontend model with clear rules for authentication, session handling, routing, error handling, versioning, browser compatibility, deployment ownership, and release coordination. If the stack is not yet confirmed, the estimate should assume an integration discovery task and technical spike.",
+    "Q-07": "(P1) Connect/ERC identity protocol (OIDC/SAML?) and how social/HR logins (Personio) federate?\nThe preferred target should be OIDC/OAuth2 with PKCE for modern web and mobile compatibility. SAML can be supported if required by existing enterprise systems. MFA, session policies, password rules, and federation should remain owned by the identity provider. Personio or HR-based provisioning should be integrated through API, SCIM, batch import, or another agreed provisioning mechanism.\n\n## Theme 3 — Volumes & Non-Functional Targets",
+    "Q-08": "(P1) Expected volumes — peak concurrent users, transactions/day, orders/loads, launch + 3-yr growth?\nExact volumes should be confirmed by the client. For architecture, the platform should be designed to scale horizontally and support separate sizing for MVP, year-one growth, and three-year target load. The estimate should include assumptions for peak concurrent users, transactions per day, orders per day, logins per day, number of clients, number of employees, and expected growth.",
+    "Q-09": "(P1) Availability/uptime target, RTO, RPO, backup/retention policy?\nA reasonable baseline is 99.9% availability for production business-critical components, with higher availability considered if required contractually. RTO and RPO should be defined per business capability. A practical starting assumption is RTO up to 4 hours and RPO up to 1 hour for critical services, with automated backups, tested restore procedures, monitoring, alerting, and documented retention policies.",
+    "Q-10": "(P2) Does the <1s max-response apply to all requests or specific ones, and at what percentile/load?\nThe requirement should apply to normal interactive user-facing operations under agreed load, measured at p95 or p90 depending on SLA definition. It should exclude long-running reports, batch jobs, external provider delays, file exports, and degraded third-party dependencies unless explicitly stated otherwise.\n\n## Theme 4 — Security & Compliance",
+    "Q-11": "(P1) Does All-in-One ever process cardholder data (PAN), or is that delegated to CMO/PPS — PCI scope?\nThe safest assumption is that All-in-One does not store PAN, CVV, or sensitive cardholder data. Card/payment processing should remain delegated to PCI-compliant systems such as CMO/PPS/Comcard. All-in-One should use tokens, masked card references, or non-sensitive identifiers only. PCI scope should be formally confirmed during security discovery.",
+    "Q-12": "(P2) Which certifications/regimes — ISO 27001? GDPR obligations, EU data residency, DPA/DPO?\nGDPR compliance should be mandatory. Data should be hosted in an approved EU region unless the client confirms otherwise. ISO 27001-aligned controls should be applied for security governance, access management, logging, incident management, and supplier management. DPA/DPO involvement should be included for personal data processing, retention, and cross-system data flows.\n\n## Theme 5 — Data & Migration (Phase 2)",
+    "Q-13": "(P2) Phase-2 migration: legacy data volumes, quality, mapping, acceptable cutover/downtime window?\nMigration should be handled as a separate Phase 2 workstream. The scope should define which active records, historical records, documents, balances, transactions, users, clients, products, and configuration need to be migrated. Data profiling, mapping, cleansing, reconciliation, dry runs, rollback strategy, and acceptable downtime must be agreed before implementation.",
+    "Q-14": "(P2) Access to legacy-system SMEs/documentation (FMER/UMER on unsupported tech)?\nThe client should provide access to legacy SMEs, system owners, database/API documentation, sample exports, interface contracts, business rules, and test environments. If documentation is incomplete, the project should include reverse-engineering, workshops, and additional contingency.\n\n## Theme 6 — Hosting & Platform",
+    "Q-15": "(P2) All new components on Azure PaaS, or any on DXC Private Cloud? Latency budget between them?\nThe preferred model is to host all new All-in-One components on Azure PaaS. Existing systems may remain on DXC Private Cloud or other platforms. Connectivity, latency, firewall rules, private endpoints, VPN/ExpressRoute, and monitoring across environments must be agreed. Any cross-cloud dependency should be included in performance and availability design.\n\n## Theme 7 — Commercial, Team & Run",
+    "Q-16": "(P2) Support/run model post-launch — 24/7 tiers, response SLAs, handover vs managed run?\nThe recommended model is hypercare after go-live, followed by a standard run model with clear L1/L2/L3 ownership. Critical incidents can be covered 24/7, while standard incidents and service requests can follow business-hours support unless the client requires otherwise. SLAs, escalation paths, runbooks, monitoring, and handover responsibilities should be defined before go-live.",
+    "Q-17": "(P3) Are the mandated tool licences client-provided, and who hosts/operates Matomo?\nThe recommended assumption is that mandated enterprise tools such as Contentful, Matomo Premium, Checkmarx, Azure DevOps, Jira, and Confluence are client-provided or reimbursed by the client. Matomo should preferably be hosted and operated in the client's approved cloud environment, with implementation support from the delivery team if needed.",
+    "Q-18": "(P3) Client-side resources / RACI (PO, SMEs, access provisioning, HR data via Personio) and timeline?\nThe client should provide a Product Owner, business SMEs, integration owners, security/compliance contacts, legal/tax representatives, data owners, environment/access administrators, and acceptance testers. RACI should be agreed during discovery, including decision authority, response times, approval process, and escalation paths.\n\n\n\n1. What is the final prioritized MVP backlog and which items are explicitly out of scope for Phase 1? MVP at least one benefit system integrated.\n2. What defines \"least complex\" clients/users for Phase 1? Those that are rely on only one benefit system.\n3. Which system is the master for client, user, benefit, wallet, card, order, invoice, and payment data? ERONE\n4. Which APIs already exist for CMO, PPS, EDG, SAXO, InfoBip, Salesforce, E-Code Distribution, Maps, and Personio? API available but no integration provided so far.\n5. What are the expected volumes: clients, users, orders, loads, card operations, voucher redemptions, messages, and reports? 1000 users, one benefit per week per user.\n6. Does the 1-second response target apply to all pages, all API responses, or selected user-facing interactions? Yes\n7. What are the exact authentication and SSO requirements across user portal, client portal, backend, mobile web frames, and existing identity provider? Company IDP supporting SAML\n8. What is the required role and permission model for clients, employees, internal customer service, sales, marketing, and administrators? Only admin and user role.\n9. What are the exact German tax/legal rules for benefit configuration, switching redemption methods, load timing, expiration, and accumulation? EU regulations to be followed.\n10. What data must be migrated from UMER, FMER, ERONE, and other systems? MVP ENRONE only, later all info synced.\n11. What historical data must remain available to clients and users after migration? Full audit table, might be accesible after some time.\n12. What are the required SLAs, support hours, incident response times, and handover acceptance criteria? 99,5 SLA 15 rps avrg, 30 rps max\n13. Is Salesforce synchronization in MVP, Phase 2, or later? Phase 2\n14. Is Contentful already licensed/configured for the German business unit? Yes\n15. Are Figma design system assets already available and binding? No\n16. How should Jira and Azure DevOps responsibilities be split during delivery? Client responsibility\n17. What accessibility standard must be met, e.g. WCAG version and level? All\n18. What languages are required for MVP and future countries/business units? En, GE, Pl\n19. What reporting and analytics are mandatory for MVP versus later phases? Audit log.\n20. What are the non-negotiable legal contract constraints: liability, exit period, invoicing, NDA, and commitment duration?\n- Ktory system bedzie masterem dla danych klienta, uzytkownika, benefitu, portfela, zamowienia, faktury i karty?\n    - ERONE\n- Jak dokladnie przepisy \"Sachbezug\" ograniczaja wybor i zmiane redemption method przez pracownika?\n    - jest to ograniczenie czasowe\n- Czy saldo benefitow online ma byc akumulowane podobnie jak City Card, czy nadal dziala miesieczny voucher?\n    - akumulowane\n- Jakie funkcje musza byc natywne w aplikacji mobilnej, a jakie moga byc web frame?\n    - dane usera nie natywnie, rozliczenia natywnie\n- Jak wygladaja docelowe role i uprawnienia po stronie klienta?\n    - powinny wynikać z profilu usera, są dwie role admin i user\n- Jakie przypadki klientow sa \"least complex\" w fazie 1?\n    - pojedynczy benefit\n- Jakie dane i procesy z FMER, ERONE, UMER i MeinVoucher beda migrowane, a jakie tylko integrowane?\n    - docelowo wszystkie dane migrowane\n- Jakie SLA i RTO/RPO obowiazuja dla portali oraz backendu?\n    - SLA 99,5% 15 rps avg 30 rps peak\n- Czy Matomo, Contentful i Application Insights sa juz skonfigurowane dla niemieckiej organizacji, czy wymagaja osobnego setupu?\n    - skonfigurowane\n- Jak ma wygladac zgodnosc z data privacy, retention i consent management?\n    - zgodne z regulacjami europejskimi\n- Kto odpowiada za zapewnienie delivery pipeline?\n    - Klient\n- W jakiej formie klient przyjmie pracę?\n    - jako pełne repozytorium kodu, z historią, pokrywające kod produkcyjny, infrastruktórę i testy"
   },
   "gate": {
     "awaiting_answers": false,
-    "fired_at": "2026-07-08T13:34:56.592245+00:00",
-    "answers_hash_at_gate": "bb00ab06ef2bef53"
+    "fired_at": "2026-07-08T14:28:34.969909+00:00",
+    "answers_hash_at_gate": "4d802fdf72dd6f1b"
   }
 }

@@ -1,41 +1,68 @@
-graph TB
-    subgraph Stores["30 PL Pilot Stores"]
-        POS[RetailOne POS]
-        EDGE[Edge Offer Cache]
-    end
-    subgraph Azure["Azure EU Region - Multi AZ (HA/DR: RTO 4h / RPO 15m)"]
-        subgraph AZ1["Availability Zone 1"]
-            GW[API Gateway]
-            AKS1[AKS - Points Engine, Identity, Personalization]
-            DB1[(Managed Postgres - primary)]
-            REDIS[(Redis - cache/session)]
-            BUS[Service Bus]
-        end
-        subgraph AZ2["Availability Zone 2"]
-            AKS2[AKS - replicas]
-            DB2[(Postgres - standby)]
-        end
-        CON[Campaign and Rules Console]
-        REP[Reporting and Analytics]
-        BKP[(Geo-redundant Backups)]
-    end
-    subgraph Ext["Client Systems"]
-        SAPC[SAP Commerce Cloud]
-        SFMC[Salesforce Marketing Cloud]
-        S4[SAP S/4HANA]
+%% Deployment diagram — All-In-One Platform (Azure PaaS + DXC + SaaS)
+flowchart TB
+    subgraph Client["Client devices"]
+        BR["Browser (User / Client)"]
+        APP["My Global App (mobile)"]
     end
 
-    POS --> EDGE
-    EDGE --> GW
-    GW --> AKS1
-    AKS1 --> DB1
-    AKS1 --> REDIS
-    AKS1 --> BUS
-    DB1 --> DB2
-    AKS1 --> AKS2
-    DB1 --> BKP
-    AKS1 --> SAPC
-    AKS1 --> SFMC
-    AKS1 --> S4
-    CON --> AKS1
-    AKS1 --> REP
+    subgraph Azure["Azure PaaS — EU region"]
+        FD["CDN (Azure Front Door + WAF)"]
+        APIM["API Gateway (API Management)"]
+        subgraph AppTier["App Service"]
+            UWA["User Web App"]
+            CWA["Client Web App"]
+            MWF["My App Web Frames"]
+            CSB["CS/Sales Backoffice"]
+            OB["Orchestration Backend"]
+            SSO["SAML SSO"]
+            IA["Integration Adapters"]
+            NS["Notification Service"]
+            AW["Async Worker (Functions + Service Bus)"]
+        end
+        SQL[("Portal Data Store (Azure SQL)")]
+        REDIS[("Redis Cache")]
+        BLOB[("Blob Storage")]
+        KV["Key Vault"]
+        AI["Audit & Logging (App Insights)"]
+    end
+
+    subgraph SaaS["External SaaS / Group-hosted"]
+        CMS["Contentful CMS"]
+        INFO["InfoBip"]
+        PERS["Personio"]
+        IDP["Connect/ERC IdP"]
+        MAT["Matomo Analytics (Group-hosted)"]
+    end
+
+    subgraph DXC["DXC Private Cloud (existing systems)"]
+        ERONE["ERONE (master)"]
+        LEG["CMO / PPS / Comcard / Pacasso / SAXO / EDG (Phase 2)"]
+    end
+
+    BR --> FD
+    APP --> FD
+    FD --> UWA
+    FD --> CWA
+    FD --> MWF
+    UWA --> APIM
+    CWA --> APIM
+    MWF --> APIM
+    APIM --> OB
+    APIM --> CSB
+    OB --> SSO
+    SSO --> IDP
+    OB --> SQL
+    OB --> REDIS
+    OB --> BLOB
+    OB --> KV
+    OB --> AI
+    OB --> CMS
+    OB --> IA
+    OB --> AW
+    AW --> NS
+    NS --> INFO
+    IA --> PERS
+    IA -->|"private endpoint / VPN"| ERONE
+    IA -. "Phase 2" .-> LEG
+    UWA -. "page tags" .-> MAT
+    CWA -. "page tags" .-> MAT

@@ -1,40 +1,58 @@
-graph TB
-    subgraph Customers
-        C1[Shopper - Mobile App]
-        C2[Shopper - Web Portal]
-        C3[Cashier - Store POS]
+%% C4-style System Landscape / context diagram — All-In-One Platform
+%% Boundary diagram: actors + the platform + external systems it talks to.
+flowchart TB
+    subgraph Actors["People"]
+        U["Employee (User)"]
+        CL["Employer (Client)"]
+        ST["CS / Sales / Marketing Staff"]
     end
-    subgraph Platform["NordMart Loyalty Platform (Azure EU)"]
-        GW[API Gateway]
-        ID[Customer Identity Service]
-        ENG[Loyalty Points Engine]
-        PERS[Personalization Service]
-        EDGE[Edge Offer Cache]
-        CON[Campaign and Rules Console]
-        REP[Reporting and Analytics]
-        INT[Integration Layer]
-    end
-    subgraph ClientSystems["Existing NordMart Systems"]
-        POS[RetailOne POS]
-        SAPC[SAP Commerce Cloud]
-        SFMC[Salesforce Marketing Cloud]
-        S4[SAP S/4HANA]
-    end
-    M[Marketing Staff]
 
-    C1 --> GW
-    C2 --> GW
-    C3 --> EDGE
-    M --> CON
-    GW --> ID
-    GW --> ENG
-    ENG --> PERS
-    PERS --> EDGE
-    EDGE -. async redemption .-> ENG
-    CON --> ENG
-    ENG --> REP
-    INT --> POS
-    INT --> SAPC
-    INT --> SFMC
-    INT --> S4
-    ENG --> INT
+    subgraph AIO["All-In-One Platform (Azure PaaS)"]
+        UWA["User Web App"]
+        CWA["Client Web App"]
+        MWF["My App Web Frames"]
+        CSB["CS/Sales Backoffice"]
+        OB(("Orchestration Backend"))
+        IA["Integration Adapters"]
+    end
+
+    GA["My Global App (existing mobile)"]
+
+    subgraph MVP["External systems — MVP"]
+        IDP["Connect/ERC Identity Provider (SAML)"]
+        ERONE["ERONE — master system of record"]
+        CMS["Contentful CMS"]
+        PERS["Personio (HR)"]
+        INFO["InfoBip (email/SMS)"]
+        MAPS["Maps (store locator)"]
+    end
+
+    subgraph P2["External systems — Phase 2"]
+        SF["Salesforce"]
+        CMO["CMO / PPS / Comcard (cards+banking)"]
+        PAC["Pacasso (bank debit)"]
+        SAXO["SAXO (accounting)"]
+        EDG["EDG / E-Code / User Referential"]
+    end
+
+    U -->|"benefits, redemption"| UWA
+    U -->|"embedded benefit mgmt"| GA
+    CL -->|"order & manage benefits"| CWA
+    ST -->|"one login, one screen"| CSB
+    CSB --> OB
+    GA --> MWF
+    UWA --> OB
+    CWA --> OB
+    MWF --> OB
+    OB -->|"authenticate"| IDP
+    OB --> IA
+    OB --> CMS
+    IA -->|"master data / orders / cards"| ERONE
+    IA --> PERS
+    IA --> INFO
+    IA --> MAPS
+    IA -. "Phase 2" .-> SF
+    IA -. "Phase 2" .-> CMO
+    IA -. "Phase 2" .-> PAC
+    IA -. "Phase 2" .-> SAXO
+    IA -. "Phase 2" .-> EDG

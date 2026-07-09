@@ -1,236 +1,879 @@
 {
-  "source": "input/rfp.pdf",
-  "total_pages": 3,
-  "pages_read": 3,
-  "n_chunks": 36,
+  "source": "RFP_All-in-One_anonymized.pdf",
+  "total_pages": 32,
+  "pages_read": 32,
+  "n_chunks": 140,
   "scanned_warning": false,
   "sections": [
     "(preamble)",
-    "1. Background and Objectives",
-    "2. Scope of Work",
-    "3. Functional Requirements",
-    "4. Non-Functional Requirements",
-    "5. Integration Requirements",
-    "6. Constraints",
-    "7. Commercial and Delivery Expectations",
-    "8. Evaluation Criteria"
+    "1. A single, unified platform that allows clients to easily configure and manage",
+    "1. About",
+    "1. Users. .de: a responsive website headless CMS for our Users unifying the",
+    "2. A more efficient and streamlined process for employee onboarding and",
+    "2. Business Case",
+    "2. Clients. .de: a responsive website headless for our Clients, unifying the",
+    "2. Führen Sie Ihre erste Bestellung im Portal aus:",
+    "2. Registriere dich beim -Portal, indem du den Schritten folgst.",
+    "3. A modern, scalable technology stack that supports the latest industry standards",
+    "3. Einige Tage nach Ihrer Bestellung meldet sich Mitarbeiterin Carla Cool bei Ihnen,",
+    "3. Scope & RFP Process",
+    "4. An improved user experience that provides a wide range of options for",
+    "4. Proposal submittal guidelines & criteria",
+    "4. You can fill out empty fields by clicking or tapping into it.",
+    "5. Advanced analytics and reporting capabilities that allow clients to track and",
+    "5. All-In-One: Overview Product",
+    "5. Dein Guthaben auf der City für die PLZ-Region 80:",
+    "6. An easy-to-use, customer-centric approach that prioritizes the needs and",
+    "6. Architecture & Technology",
+    "6. Von deinem Arbeitgeber bekommst du nicht nur jeden Monat einen Benefit,",
+    "7. Appendix",
+    "7. Inzwischen hattest du Geburtstag und hast deinen Geburtstags-Benefit erhalten.",
+    "9. A round-the-clock customer service and support through the platform.",
+    "ACME ACME",
+    "ACME ACME ACME",
+    "TERM DEFINITION ABBREVATION",
+    "TOPIC DATE TIME SLOT"
   ],
   "chunks": [
     {
       "id": 0,
       "page": 1,
       "section": "(preamble)",
-      "text": "Request for Proposal — Customer Loyalty & Engagement Platform Client: NordMart Retail Group (fictional) RFP Reference: NMRG-2026-014 Issued: 2026-06-01 Proposals due: 2026-07-20"
+      "text": "Build“All-in-One” Project for Germany Request for Proposal January 16, 2023 ACME Confidential RFP © Germany Page 2 of 32 16/01/2023 Table of content Confidentiality ........................................................................................................... 4 Definitions, acronyms, and abbreviations.............................................................. 5 1. About ................................................................................................... 7"
     },
     {
       "id": 1,
-      "page": 1,
-      "section": "1. Background and Objectives",
-      "text": "NordMart Retail Group operates 210 grocery and convenience stores across three countries and a growing e-commerce channel. Our current loyalty program runs on a legacy on-premise system that cannot support real-time offers, is expensive to change, and has no mobile presence. We are seeking a partner to design and deliver a new omnichannel Customer Loyalty & Engagement Platform to replace it. The primary business objective is to increase repeat-purchase rate and average basket size by delivering personalized, real-time offers across web, mobile app, in-store point-of-sale, and email. The platform must go live for a pilot in the Polish market before the 2026 holiday season."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "1.1. Group .......................................................................................... 7"
     },
     {
       "id": 2,
-      "page": 1,
-      "section": "2. Scope of Work",
-      "text": "The selected vendor will be responsible for the end-to-end solution:"
+      "page": 2,
+      "section": "(preamble)",
+      "text": "1.2. Germany ..................................................................................... 7"
     },
     {
       "id": 3,
-      "page": 1,
-      "section": "2. Scope of Work",
-      "text": "2.1 A customer-facing mobile application (iOS and Android) with digital loyalty card, personalized offers, points balance, and a rewards catalog."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "1.3. Business Model of Germany ...................................................... 8 2. Business Case..................................................................................................... 9"
     },
     {
       "id": 4,
-      "page": 1,
-      "section": "2. Scope of Work",
-      "text": "2.2 A web portal with the same core capabilities for customers who do not use the app."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "2.1. Business Context......................................................................................... 9"
     },
     {
       "id": 5,
-      "page": 1,
-      "section": "2. Scope of Work",
-      "text": "2.3 A loyalty rules and points engine that awards, expires, and redeems points according to configurable business rules maintained by NordMart staff."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "2.2. Business Goal .............................................................................................. 9"
     },
     {
       "id": 6,
-      "page": 1,
-      "section": "2. Scope of Work",
-      "text": "2.4 A real-time personalization / offers service that selects offers per customer based on purchase history and segment."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "2.3. MVP Definition .......................................................................................... 10 3. Scope & RFP Process ....................................................................................... 11"
     },
     {
       "id": 7,
-      "page": 1,
-      "section": "2. Scope of Work",
-      "text": "2.5 Integrations with our existing systems (see Section 5)."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "3.1. Scope of this RFP ...................................................................................... 11"
     },
     {
       "id": 8,
-      "page": 1,
-      "section": "2. Scope of Work",
-      "text": "2.6 A back-office console for marketing staff to define campaigns, segments, and rewards, and to view reporting dashboards."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "3.2. Communication regarding this RFP ....................................................... 12"
     },
     {
       "id": 9,
-      "page": 1,
-      "section": "2. Scope of Work",
-      "text": "2.7 Migration of approximately 4.2 million existing loyalty member records and their historical points balances from the legacy system."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "3.3. RFP Schedule ............................................................................................ 13"
     },
     {
       "id": 10,
       "page": 2,
-      "section": "3. Functional Requirements",
-      "text": "FR-1 Customers can enrol, view points balance, and redeem rewards from mobile, web, and in-store POS."
+      "section": "(preamble)",
+      "text": "3.4. Notice of intent ........................................................................................ 13"
     },
     {
       "id": 11,
       "page": 2,
-      "section": "3. Functional Requirements",
-      "text": "FR-2 The points engine must support configurable earn/burn rules, tiered membership levels (Standard, Silver, Gold), and time-limited bonus campaigns."
+      "section": "(preamble)",
+      "text": "3.5. Answering RFP Questions......................................................................... 13"
     },
     {
       "id": 12,
       "page": 2,
-      "section": "3. Functional Requirements",
-      "text": "FR-3 Marketing staff can create and schedule targeted campaigns without vendor involvement."
+      "section": "(preamble)",
+      "text": "3.6. RFP Responses .......................................................................................... 14"
     },
     {
       "id": 13,
       "page": 2,
-      "section": "3. Functional Requirements",
-      "text": "FR-4 The personalization service must return an offer decision to the POS within the checkout flow."
+      "section": "(preamble)",
+      "text": "3.7. Potential Vendor Presentations .............................................................. 14"
     },
     {
       "id": 14,
       "page": 2,
-      "section": "3. Functional Requirements",
-      "text": "FR-5 The platform must support multi-language (Polish, Swedish, English) and multi-currency operation."
+      "section": "(preamble)",
+      "text": "3.8. Negotiation rights..................................................................................... 14"
     },
     {
       "id": 15,
       "page": 2,
-      "section": "3. Functional Requirements",
-      "text": "FR-6 Reporting dashboards must show enrolment, redemption, and campaign performance, exportable to CSV."
+      "section": "(preamble)",
+      "text": "3.9. Vendor selection...................................................................................... 14"
     },
     {
       "id": 16,
       "page": 2,
-      "section": "4. Non-Functional Requirements",
-      "text": "NFR-1 The system must support at least 8,000 loyalty transactions per minute at peak (holiday season), scaling to double that within two years."
+      "section": "(preamble)",
+      "text": "3.10. Notification of vendor selection ............................................................. 14"
     },
     {
       "id": 17,
       "page": 2,
-      "section": "4. Non-Functional Requirements",
-      "text": "NFR-2 Personalization decisions returned to POS must complete within 200 ms at the 95th percentile."
+      "section": "(preamble)",
+      "text": "3.11. RFP Agenda.............................................................................................. 14"
     },
     {
       "id": 18,
       "page": 2,
-      "section": "4. Non-Functional Requirements",
-      "text": "NFR-3 Target availability is 99.9% for customer-facing services."
+      "section": "(preamble)",
+      "text": "3.12. Proposal submittal preparations costs ................................................... 15"
     },
     {
       "id": 19,
       "page": 2,
-      "section": "4. Non-Functional Requirements",
-      "text": "NFR-4 All customer personal data must be handled in compliance with GDPR; the client operates in the EU."
+      "section": "(preamble)",
+      "text": "3.13. Supporting documentation .................................................................... 15"
     },
     {
       "id": 20,
       "page": 2,
-      "section": "4. Non-Functional Requirements",
-      "text": "NFR-5 The solution should be cloud-based; NordMart has a corporate preference for Microsoft Azure but is open to alternatives with justification."
+      "section": "(preamble)",
+      "text": "3.14. Effective dates of proposals ................................................................... 15"
     },
     {
       "id": 21,
       "page": 2,
-      "section": "4. Non-Functional Requirements",
-      "text": "NFR-6 Disaster recovery: the client expects recovery from a regional outage, but specific RTO/RPO targets have not yet been defined."
+      "section": "(preamble)",
+      "text": "3.15. Marketing references .............................................................................. 15"
     },
     {
       "id": 22,
       "page": 2,
-      "section": "5. Integration Requirements",
-      "text": "5.1 Point-of-Sale (POS): 210 stores running an existing POS from vendor \"RetailOne\". Integration method is assumed to be REST but has not been confirmed."
+      "section": "(preamble)",
+      "text": "3.16. Confidentiality of RFP materials .............................................................. 15 4. Proposal submittal guidelines & criteria ........................................................ 16"
     },
     {
       "id": 23,
       "page": 2,
-      "section": "5. Integration Requirements",
-      "text": "5.2 E-commerce platform: existing SAP Commerce Cloud storefront."
+      "section": "(preamble)",
+      "text": "4.1. Proposal format........................................................................................ 16"
     },
     {
       "id": 24,
       "page": 2,
-      "section": "5. Integration Requirements",
-      "text": "5.3 CRM / marketing: Salesforce Marketing Cloud for email and customer data."
+      "section": "(preamble)",
+      "text": "4.2. Letter of transmittal .................................................................................. 16"
     },
     {
       "id": 25,
       "page": 2,
-      "section": "5. Integration Requirements",
-      "text": "5.4 ERP: SAP S/4HANA for product and pricing master data."
+      "section": "(preamble)",
+      "text": "4.3. Confidentiality of response materials..................................................... 16"
     },
     {
       "id": 26,
       "page": 2,
-      "section": "5. Integration Requirements",
-      "text": "5.5 A single customer identity must be shared across all channels."
+      "section": "(preamble)",
+      "text": "4.4. Evaluation criteria .................................................................................... 16"
     },
     {
       "id": 27,
       "page": 2,
-      "section": "6. Constraints",
-      "text": "6.1 The pilot must launch in Poland before the 2026 holiday season (target: mid-November 2026). Full multi-country rollout is expected in 2027."
+      "section": "(preamble)",
+      "text": "4.5. Guidance for the RFP .............................................................................. 18 5. All-In-One: Overview Product ........................................................................ 19"
     },
     {
       "id": 28,
-      "page": 3,
-      "section": "6. Constraints",
-      "text": "6.2 NordMart's internal IT team is small; the vendor is expected to own operations for at least the first 12 months and provide knowledge transfer."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "5.1 All-In-One goals ......................................................................................... 19"
     },
     {
       "id": 29,
-      "page": 3,
-      "section": "6. Constraints",
-      "text": "6.3 The client has an indicative budget expectation but has not disclosed a figure; proposals should present effort and cost transparently."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "5.2 User Journey............................................................................................... 19"
     },
     {
       "id": 30,
-      "page": 3,
-      "section": "6. Constraints",
-      "text": "6.4 Data residency: customer data for EU customers must remain within the EU."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "5.3 Client Journey............................................................................................ 21"
     },
     {
       "id": 31,
-      "page": 3,
-      "section": "7. Commercial and Delivery Expectations",
-      "text": "7.1 Proposals must include a work-breakdown structure with effort estimates."
+      "page": 2,
+      "section": "(preamble)",
+      "text": "5.4 MVP & Phasing ........................................................................................... 24 6. Architecture & Technology ............................................................................. 25 ACME ACME ACME ACME ACME Confidential RFP © Germany Page 3 of 32 16/01/2023"
     },
     {
       "id": 32,
       "page": 3,
-      "section": "7. Commercial and Delivery Expectations",
-      "text": "7.2 Proposals must include a proposed team composition and delivery timeline."
+      "section": "(preamble)",
+      "text": "6.1 High level Architecture ............................................................................... 25"
     },
     {
       "id": 33,
       "page": 3,
-      "section": "7. Commercial and Delivery Expectations",
-      "text": "7.3 Warranty and support terms should be described, including SLAs."
+      "section": "(preamble)",
+      "text": "6.2 Front End Technology Development Frameworks ...................................... 26"
     },
     {
       "id": 34,
       "page": 3,
-      "section": "7. Commercial and Delivery Expectations",
-      "text": "7.4 Vendors should describe their approach to quality, testing, and security."
+      "section": "(preamble)",
+      "text": "6.3 Rules & guidelines for development: design ............................................... 26"
     },
     {
       "id": 35,
       "page": 3,
-      "section": "8. Evaluation Criteria",
-      "text": "Proposals will be evaluated on solution fit to requirements, delivery approach and realism, team strength, security and compliance approach, and total cost of ownership."
+      "section": "(preamble)",
+      "text": "6.4 Rules & guidelines for development: Testing............................................... 27"
+    },
+    {
+      "id": 36,
+      "page": 3,
+      "section": "(preamble)",
+      "text": "6.5 Rules & guidelines for development: Logging............................................. 27"
+    },
+    {
+      "id": 37,
+      "page": 3,
+      "section": "(preamble)",
+      "text": "6.6 Rules & guidelines for development: Release Management...................... 27"
+    },
+    {
+      "id": 38,
+      "page": 3,
+      "section": "(preamble)",
+      "text": "6.7 Web analytics, A/B testing & tag management......................................... 27"
+    },
+    {
+      "id": 39,
+      "page": 3,
+      "section": "(preamble)",
+      "text": "6.8 Monitoring & Performance Management.................................................. 28"
+    },
+    {
+      "id": 40,
+      "page": 3,
+      "section": "(preamble)",
+      "text": "6.9 Headless CMS............................................................................................. 28"
+    },
+    {
+      "id": 41,
+      "page": 3,
+      "section": "(preamble)",
+      "text": "6.10 Collaborative tools ..................................................................................... 28"
+    },
+    {
+      "id": 42,
+      "page": 3,
+      "section": "(preamble)",
+      "text": "6.11 Legal Contract & Conditions...................................................................... 29 7. Appendix.......................................................................................................... 30"
+    },
+    {
+      "id": 43,
+      "page": 3,
+      "section": "(preamble)",
+      "text": "7.1. Neues Userportal Testaufgabe ............................................................... 30"
+    },
+    {
+      "id": 44,
+      "page": 3,
+      "section": "(preamble)",
+      "text": "7.2. Neues Kundenportal Testaufgabe ......................................................... 31 ACME Confidential RFP © Germany Page 4 of 32 16/01/2023 Confidentiality If you have received this document, note that it contains confidential data, disclosure of which may be prohibited by law. If you have received this document in error, you should delete it as soon as possible, as well as contact one of our representatives to inform us about a possible breach of security. ACME Confidential RFP © Germany Page 5 of 32 16/01/2023 Definitions, acronyms, and abbreviations"
+    },
+    {
+      "id": 45,
+      "page": 5,
+      "section": "TERM DEFINITION ABBREVATION",
+      "text": "Client A company that buys benefits for its employees– it’s a direct client for . User An employee that uses benefits bought by their company. Customer service A group of people in dealing with Clients and Users Product Owner person ( Staff) who manages Products (and Benefits in the future). User Extranet A system for users (employees) UMER B-Platform As above. UMER Client Extranet Systems for clients (companies): Firmenkunden & 1 FMER Firmenkunden A system for big clients. FMER One A system for small clients (1-20 employees). ERONE Backend Backoffice part of the system–used by Staff (Customer Service, etc.) Benefit A benefit that employee is given by their company via platform. Redemption Method A way User can redeem a benefit."
+    },
+    {
+      "id": 46,
+      "page": 5,
+      "section": "TERM DEFINITION ABBREVATION",
+      "text": "Product It seems it’s the same as Redemption Method. Language is not consistent yet. Acceptance Profile A part of product reference, e.g., C60–region for card usage. It is related to APM. Wallet Accumulates benefits for selected redemption method and partner (or redemption area for city cards). A target for loads. After load, it can be used to redeem for a voucher. Point of Sale A place where a user makes a payment for products or services at a store. POS DXC Private Cloud used by for operating their systems. All-in-One Platform The solution to be built. HR System External HR system which can update employee list for given company. For MVP, Personio HR s ystem is in sco pe. CMS Headless CMS. Contentful is preferred."
+    },
+    {
+      "id": 47,
+      "page": 5,
+      "section": "TERM DEFINITION ABBREVATION",
+      "text": "Shop E-commerce solution for Clients orders. InfoBip Communication platform for sending emails and SMS messages. SAXO Accounting system. Matches payments with orders. Connect Identity Provider for our users–offers login functionality and standalone login page. ERC ACME ACME ACME ACME ACME ACME ACME ACME ACME ACME Confidential RFP © Germany Page 6 of 32 16/01/2023"
+    },
+    {
+      "id": 48,
+      "page": 6,
+      "section": "TERM DEFINITION ABBREVATION",
+      "text": "Card Middle Office Central Tool for User/Company Data executes card issue/load orders with our banking system PPS; contains all data regarding issued cards. CMO Banking System from–has all separate bank accounts for our cardholders. PPS Comcard Card Producer for physical cards as well as letters for our users Salesforce Tool for Customer Service and Sales to handle Client and User data; future system needs to synchronize with salesforce as well. Digital Gateway API gateway with libraries to manipulate and pull user data/ cardholder data. EDG Maps Store locator for our POS partners, integrated via iframe in our websites One Contact Form Contact form implemented via JavaScript as contact point for our users/clients/merchants"
+    },
+    {
+      "id": 49,
+      "page": 6,
+      "section": "TERM DEFINITION ABBREVATION",
+      "text": "E-Code Distribution Platform for users User Referential User Database connected via EDG to ERC Pacasso Webservice Webservice dedicated to deduct money from user bank accounts– offered by PPS MeinVoucher PrePaid Services ACME ACME ACME ACME Confidential RFP © Germany Page 7 of 32 16/01/2023"
+    },
+    {
+      "id": 50,
+      "page": 7,
+      "section": "1. About",
+      "text": "1.1. Group , the everyday companion for people at work, is a leading digital platform for services and payments which connects over 50 million users and 2 million partner merchants in 45 countries via approximately 900,000 corporate clients. offers specific-purpose payment solutions for food (such as meal benefits), incentives (such as gift cards, employee engagement platforms), mobility (such as multi-energy, maintenance, toll, parking, and commuter solutions) and corporate payments (such as virtual cards). True to theGroup’spurpose,“Enrichconnections. Forgood.”,these solutions enhanceusers’ well- being and purchasing power. They improvecompanies’attractiveness and efficiency and vitalize the employment market and the local economy. They also foster access to"
+    },
+    {
+      "id": 51,
+      "page": 7,
+      "section": "1. About",
+      "text": "healthier food, more environmentally friendly products, and softer mobility.’s 10,000 employees are committed to making the world of work a connected ecosystem that is safer, more efficient, and more responsible every day. In 2021, thanks to its global technology assets, the Group managed close to€30billion in business volume, primarily carried out via mobile applications, online platforms, and cards. is listed on the Euronext Paris stock exchange and included in the following indices: CAC Next 20, CAC Large 60, Euronext 100, FTSE4Good and MSCI Europe. More information on www. .com ."
+    },
+    {
+      "id": 52,
+      "page": 7,
+      "section": "1. About",
+      "text": "1.2. Germany is the leading provider of vouchers and voucher cards in the B2B business on the German market. Their solutions enable personal recognition, targeted rewards, and long-term employee loyalty. It is also a provider of government-sponsored employer benefits in the form of meal vouchers and digital gift cards for employees, customers, and distributors. There are around 40,000 of their customers throughout Germany. The company offers them and their 1.5 million employees’ access to 61,000 trading partners. has been represented in Germany since 1974 and hires around 160 people from many different nations at its locations in Munich, Berlin, Hamburg, and Wiesbaden. More information on www. .de . ACME"
+    },
+    {
+      "id": 53,
+      "page": 7,
+      "section": "1. About",
+      "text": "ACME ACME ACME ACME ACME ACME ACME ACME ACME ACME ACME Confidential RFP © Germany Page 8 of 32 16/01/2023"
+    },
+    {
+      "id": 54,
+      "page": 8,
+      "section": "1. About",
+      "text": "1.3. Business Model of Germany Our business model centers around providing employee benefits solutions to employers in the form of vouchers, e-codes, and card solutions. These benefits can be redeemed by employees at a wide range of partner locations within our extensive partner network. Our clients, who are employers, have the choice to choose from a variety of products that are available in the tax-exempt space. They can decide which benefits they would like to offer to their employees, who will be our users. As , we specialize in creating tax-exempt products for our clients to offer to their employees. This allows employers to provide additional perks and incentives to their workforce while also taking advantage of tax benefits. Our goal is to make it easy for"
+    },
+    {
+      "id": 55,
+      "page": 8,
+      "section": "1. About",
+      "text": "employers to provide the best benefits to their employees while also reducing their administrative workload. Our user-friendly platform and extensive partner network ensure that employees have a wide range of options for redeeming their benefits. ACME ACME ACME ACME ACME is a leading provider of vouchers and ACME One Mein-ACME MeinVoucher Confidential RFP © Germany Page 9 of 32 16/01/2023"
+    },
+    {
+      "id": 56,
+      "page": 9,
+      "section": "2. Business Case",
+      "text": "2.1. Business Context Up until the end of 2021, Germany offered a convenient and attractive solution to their clients and employees under the \"Sachbezug\" (Benefit in Kind) law, which allowed for flexibility in the interpretation and usage of the benefit. a. Clients were able to order a single card product for their employees if they chose to use the \"Sachbezug\". b. Employees had the option to choose their preferred redemption method, whether it be at a POS location within the partner network or online through the use of e-codes or PDFs. However, at the beginning of 2022, the law in Germany underwent significant changes, rendering the previous solution no longer viable. These changes required amendments"
+    },
+    {
+      "id": 57,
+      "page": 9,
+      "section": "2. Business Case",
+      "text": "to all extranets, resulting in clients now having to choose a specific redemption method for the \"Sachbezug\" that they offer to their employees. This means that a. Clients must now choose between an online product or a POS card product within a specific region. b. Employees are now bound to the choices made by their employers. Clients were unwilling to make this choice on behalf of their employees, and as a result, many chose to use the more convenient regional POS card product (City Card) instead of the online product ( ), leading to a poor performance for the online product. The City cards allow for accumulating the balance from month to month, which is not possible with the online product, which assigns a new voucher every month."
+    },
+    {
+      "id": 58,
+      "page": 9,
+      "section": "2. Business Case",
+      "text": "From a technical standpoint, the current platforms used by Germany have grown organically over the years and now consist of multiple systems such as FMER, ER1, UMER, and . Some of these systems, such as FMER, use outdated technologies that are no longer supported and some, such as UMER, use technologies that may lose support soon. Additionally, customer service staff currently must access multiple systems using separate credentials, which is time-consuming and inefficient. All these factors led to the decision to create a new, unified \"All-In-One\" platform that addresses these issues and delivers an improved user experience for both clients and employees while also reducing the administrative workload of customer service staff."
+    },
+    {
+      "id": 59,
+      "page": 9,
+      "section": "2. Business Case",
+      "text": "2.2. Business Goal To address these issues and deliver a more seamless experience, the All-In-One platform will aim to achieve the following goals: MeinVoucher MeinVoucher ACME ACME ACME Confidential RFP © Germany Page 10 of 32 16/01/2023"
+    },
+    {
+      "id": 60,
+      "page": 10,
+      "section": "1. A single, unified platform that allows clients to easily configure and manage",
+      "text": "employee benefits while also providing employees with a simple, user-friendly way to redeem their benefits."
+    },
+    {
+      "id": 61,
+      "page": 10,
+      "section": "2. A more efficient and streamlined process for employee onboarding and",
+      "text": "management, including the ability to delegate benefit management tasks to designated employees."
+    },
+    {
+      "id": 62,
+      "page": 10,
+      "section": "3. A modern, scalable technology stack that supports the latest industry standards",
+      "text": "and technologies, allowing for improved time-to-market and maintenance."
+    },
+    {
+      "id": 63,
+      "page": 10,
+      "section": "4. An improved user experience that provides a wide range of options for",
+      "text": "redeeming benefits, including online and in-store options, while also giving employees the ability to easily accumulate their benefits over time."
+    },
+    {
+      "id": 64,
+      "page": 10,
+      "section": "5. Advanced analytics and reporting capabilities that allow clients to track and",
+      "text": "measure the effectiveness of their benefits offerings and make more informed decisions."
+    },
+    {
+      "id": 65,
+      "page": 10,
+      "section": "6. An easy-to-use, customer-centric approach that prioritizes the needs and",
+      "text": "preferences of both clients and employees and responds to their needs quickly and efficiently. 7. A Single backend for our customers service and sales for ease of use and maintenance."
+    },
+    {
+      "id": 66,
+      "page": 10,
+      "section": "9. A round-the-clock customer service and support through the platform.",
+      "text": "2.3. MVP Definition The MVP for the All-In-One Platform will be an important step in achieving the key business objectives outlined above. To provide a comprehensive solution that addresses the needs of both clients and users, the MVP will include the following core features: A client portal that allows clients to configure benefits packages for their employees. A user portal that allows users to choose their preferred redemption methods for their benefits. An easy onboarding process for clients and users to register to the platform quickly and smoothly A single backend for our customer service and sales teams to decrease the overall workload A modern technology stack to improve time-to-market and reduce"
+    },
+    {
+      "id": 67,
+      "page": 10,
+      "section": "9. A round-the-clock customer service and support through the platform.",
+      "text": "maintenance costs It's important to note that the MVP serves as a starting point for the platform and that additional features will be developed in later phases of the project. Overall, The All-In- One Platform MVP is designed to create an exceptional online experience that builds customer loyalty, drives sales, and modernize the technology stack of the company. The MVP is focused on empowering the users, streamline internal processes, and provide a single backend for customer service and sales, which in turn will improve the overall customer experience and increase efficiency. ACME Confidential RFP © Germany Page 11 of 32 16/01/2023"
+    },
+    {
+      "id": 68,
+      "page": 11,
+      "section": "3. Scope & RFP Process",
+      "text": "We have currently 4 platformsMein- , , ONEand Firmenkunden, the goal is to unify the experience on a new single platform, thenew All-In- One Platform. All-In-Oneis the platform for the day-to-day relationships between and its Users, and Clients. a. Userscan consult their balance on different wallets, make their redemption selection of the benefits given by their employer, select stores to spend their Advantages with products ( City Card, E-Codes and PDF’s) and can access to all necessary & relevant information. b. Clientscan manage their company structure & their contracts, create & update users, manage their invoices, order benefits and card products, and follow the transactions and access to all necessary communication, practical information."
+    },
+    {
+      "id": 69,
+      "page": 11,
+      "section": "3. Scope & RFP Process",
+      "text": "More information on: https://www.mein- .de https://firmenkunden.mein- .de https://www. -one.de https://www. .de"
+    },
+    {
+      "id": 70,
+      "page": 11,
+      "section": "3. Scope & RFP Process",
+      "text": "3.1. Scope of this RFP The scope of the deliverables is to build the Platform for our 2 target groups :"
+    },
+    {
+      "id": 71,
+      "page": 11,
+      "section": "1. Users. .de: a responsive website headless CMS for our Users unifying the",
+      "text": "experience of UMER and integrating some functionalities into our existing mobile app“my ”."
+    },
+    {
+      "id": 72,
+      "page": 11,
+      "section": "2. Clients. .de: a responsive website headless for our Clients, unifying the",
+      "text": "experience of FMER and ERONE. The non-exhaustive scope of activities with different guidelines and requirements in term of technology is the following: MeinVoucher MeinVoucher ACME"
+    },
+    {
+      "id": 73,
+      "page": 11,
+      "section": "ACME ACME",
+      "text": "ACME"
+    },
+    {
+      "id": 74,
+      "page": 11,
+      "section": "ACME ACME ACME",
+      "text": "ACME ACME ACME ACME ACME ACME ACME Confidential RFP © Germany Page 12 of 32 16/01/2023 a. Development of 2 responsive websites headless:the framework of web development is Angular or React Js. b. Integration of core features within the “My ” Global App:Integrate Core functionalities of users (benefit management) within the existing Global App via web frames. c. Implementation & set up of Backend/Business Logic:setting up a backend for our Customer Service/Sales/Marketing departments, interconnection to our other existing systems to process card orders/loads. Invoicing of the clients. d. Adopt tools, practices & methodologies defined by :agile methodology, DevOps concepts, think Paas by design (Azure platform), code testing, Repository git"
+    },
+    {
+      "id": 75,
+      "page": 12,
+      "section": "ACME ACME ACME",
+      "text": "on Azure DevOps, Code review by Sonar, testing practices, release management & approval flows, backlog & sprint management on Jira & Azure DevOps, knowledge management on Confluence."
+    },
+    {
+      "id": 76,
+      "page": 12,
+      "section": "ACME ACME ACME",
+      "text": "3.2. Communication regarding this RFP All communication regarding this RFP should be in English and in writing, sent by email to: Phone: Email: Teams: john.doe@acme.example john.doe@acme.example John Doe +49 (0) 000 000 000 ACME ACME ACME Confidential RFP © Germany Page 13 of 32 16/01/2023"
+    },
+    {
+      "id": 77,
+      "page": 13,
+      "section": "ACME ACME ACME",
+      "text": "3.3. RFP Schedule"
+    },
+    {
+      "id": 78,
+      "page": 13,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "RFP Issue Date 2023/01/16 11:00 AM Intent to Respond/Authorization Letter 2023/01/23 2:00 PM Answering RFP Questions (1/2) 2023/01/25,26,27 TBD 2H Answering RFP Questions (2/2) 2023/02/01,02,03TBD1H Proposal Submittal Due 2023/02/08 4:00 PM Final Presentations 2023/02/15,16,17 2:00 PM 2H Selection of preferred supplier 2023/03/10 3:00 PM Expected start of project 2023/04/01 9:00 AM"
+    },
+    {
+      "id": 79,
+      "page": 13,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.4. Notice of intent Potential vendors are requested to advise of their intent to submit a proposal, their agreement with the confidential nature of this RFP process, and the duly authorized and binding nature of their response to the present RFP document. The notice of intent must be sent to before 2023/01/23 at 2:00 PM."
+    },
+    {
+      "id": 80,
+      "page": 13,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.5. Answering RFP Questions Key members of the team will make themselves available on 2023/01/25,26,27 for a 2-hour session to answer any questions or clarify any points of this RFP to ensure you feel comfortable in preparing your responses. We recommend you send us at least 24 hours before the start of the meeting a first list of questions or topics to discuss. Meeting requests will be confirmed after reception of your Intent to Respond/Authorization Letter. Additional 1 hour session will be placed on 2023/02/01,02,03 if some questions were not John Doe ACME ACME ACME Confidential RFP © Germany Page 14 of 32 16/01/2023 answered during the 1st session or to make a follow up."
+    },
+    {
+      "id": 81,
+      "page": 14,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.6. RFP Responses A copy of the proposal in response to this RFP must be submitted to by email on or before 2023/02/08 at 2:00 PM, electronic copy only."
+    },
+    {
+      "id": 82,
+      "page": 14,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.7. Potential Vendor Presentations You should be prepared to conduct a presentation. Details will be confirmed later. The presentations will provide potential vendors with an opportunity to further describe their proposals and to present their capabilities and their approach. Potential vendors should also be prepared to answer detailed questions regarding their submittal. Presentations will be tentatively scheduled to take place on 2023/02/15,16,17"
+    },
+    {
+      "id": 83,
+      "page": 14,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.8. Negotiation rights reserves the right to accept or reject any or all submitted proposals, to make exceptions to the RFP specifications, or to waive any formalities. specifically reserves the right to negotiate a contract with the selected vendor(s)."
+    },
+    {
+      "id": 84,
+      "page": 14,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.9. Vendor selection The vendor(s) selected will be those offering the greatest benefit to as determined by cost, ability to implement, ability to support and perceived effectiveness in consideration of all business & technical requirements."
+    },
+    {
+      "id": 85,
+      "page": 14,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.10. Notification of vendor selection Potential vendors who respond to this RFP will be notified in writing (via email) of the status of the selection process on or about 2023/03/10."
+    },
+    {
+      "id": 86,
+      "page": 14,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.11. RFP Agenda If modifications or additions to the RFP become necessary, vendors will be notified in writing (via email). John Doe ACME ACME ACME ACME Confidential RFP © Germany Page 15 of 32 16/01/2023"
+    },
+    {
+      "id": 87,
+      "page": 15,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.12. Proposal submittal preparations costs Potential vendors will absorb all costs incurred in the preparation and presentation of the proposal submitted."
+    },
+    {
+      "id": 88,
+      "page": 15,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.13. Supporting documentation All supporting materials and documentation submitted will become the property of unless otherwise requested by the potential vendor at the time of submission."
+    },
+    {
+      "id": 89,
+      "page": 15,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.14. Effective dates of proposals Potential vendors should state in writing, that all information will remain valid and applicable for 180 days from the date the proposal is received by . In addition, the potential vendor should also state the target delivery dates for portions of their product that are not deliverable at the time the proposal is submitted."
+    },
+    {
+      "id": 90,
+      "page": 15,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.15. Marketing references Potential vendors may not make any reference to , in any literature, promotional material, brochures, or sales presentations without the expressed written consent of ."
+    },
+    {
+      "id": 91,
+      "page": 15,
+      "section": "TOPIC DATE TIME SLOT",
+      "text": "3.16. Confidentiality of RFP materials This RFP and all materials or information submitted by must be considered confidential. expects that this RFP not be forwarded to any third party for evaluation or for any other purpose without 's consent in writing. ACME ACME ACME ACME ACME ACME ACME ACME Confidential RFP © Germany Page 16 of 32 16/01/2023"
+    },
+    {
+      "id": 92,
+      "page": 16,
+      "section": "4. Proposal submittal guidelines & criteria",
+      "text": "4.1. Proposal format Any proposal furnished must be in response to this RFP. Responses should be provided in Microsoft Word, PowerPoint and/or Excel format converted in PDF, following the order and structure of the current RFP document."
+    },
+    {
+      "id": 93,
+      "page": 16,
+      "section": "4. Proposal submittal guidelines & criteria",
+      "text": "4.2. Letter of transmittal Include a cover letter signed by an authorized representative of the potential vendor stating that the attached documents are in response to this RFP. Include the names and phone numbers of the individuals authorized to provide clarifications or additional information to ."
+    },
+    {
+      "id": 94,
+      "page": 16,
+      "section": "4. Proposal submittal guidelines & criteria",
+      "text": "4.3. Confidentiality of response materials The potential vendor must clearly mark all confidential material submitted. will protect the confidential nature of such marked materials."
+    },
+    {
+      "id": 95,
+      "page": 16,
+      "section": "4. Proposal submittal guidelines & criteria",
+      "text": "4.4. Evaluation criteria I. Overall company experience & demonstrated results a. Describe yourcompany’sunique value proposition and approach to assisting an organization to build front end Headless Web. b. Provide yourcompany’smission statement and vision. How does your vision differ from your competitors? c. Number of years in business? When was the company founded? d. What’syour annual revenue? e. How many FTEs are working in your company,what’sthe size of your development teams and where are localized these teams? f. Provide 3 relevant case studies (one pager) demonstrating your previous experience to successfully lead this kind of project. ACME ACME ACME Confidential RFP © Germany Page 17 of 32 16/01/2023"
+    },
+    {
+      "id": 96,
+      "page": 17,
+      "section": "4. Proposal submittal guidelines & criteria",
+      "text": "II. Strategic thinking & implementation/planning Approach a. Propose your approach for this project and the key foundations to be set up b. List the key elements ensuring the success of this project c. List the risks and roadblocks that you perceive for this project d. Explain your agile way of working e. Breakdown your sprint planning for the delivery of the MVP f. Describe your sprint Zero a. Describe your testing strategy b. Describe your application support & handover approaches c. Define what you expect from IT & Business teams (size, roles & availability) III. Project organization & staffing a. Describe your staffing approach: size of the team and roles b. Present your team: qualifications and background"
+    },
+    {
+      "id": 97,
+      "page": 17,
+      "section": "4. Proposal submittal guidelines & criteria",
+      "text": "c. Specify the location of the Team d. Elaborate on expertise staff supporting the core Team e. Propose the best approach in term of project follow up & governance IV. Technical expertise & digital/development capabilities a. Explain your experience in Angular/React Js frameworks b. Evaluate Angular vs React JS, list Pros & Cons and make a recommendation including impact on cost & timing c. Explain your approach on Cybersecurity, ISO & data privacy d. Explain your experience in CI/CD & DevOps e. Explain your experience on cloud platform Azure f. Explain your approach to meet our performance standard (less than 1 sec) g. List all relevant assets that you can provide in term of digital capabilities V. Budget approach & cost effectiveness"
+    },
+    {
+      "id": 98,
+      "page": 17,
+      "section": "4. Proposal submittal guidelines & criteria",
+      "text": "a. Present the cost of the full project (breakdown by delivery phases) b. Present the cost of the full project (breakdown by extranet: client, user) c. Present the cost of the full project (breakdown by activities: design, develop, ACME ACME Confidential RFP © Germany Page 18 of 32 16/01/2023 testing, support, handover, project management,) d. Present the cost of the delivery of the MVP (breakdown by sprints) e. Provide the daily rate for the different roles in the team f. Propose any alternatives/options to improve cost effectiveness of the project"
+    },
+    {
+      "id": 99,
+      "page": 18,
+      "section": "4. Proposal submittal guidelines & criteria",
+      "text": "4.5. Guidance for the RFP Answer to the RFP following the 5 topics (roman numbers level) Be sure your answer to all points listed at second level (small letter level) Youdon’tneed to answer to second level questions one by one but be sure you give an answer to them in your documents Feel free to add any relevant information or suggestion but stay concise ACME Confidential RFP © Germany Page 19 of 32 16/01/2023"
+    },
+    {
+      "id": 100,
+      "page": 19,
+      "section": "5. All-In-One: Overview Product",
+      "text": "5.1 All-In-One goals A single platform to answer the needs of our 2 stakeholders: ForUsers:to access and manage their Benefits and redemption methods ForClients:to order and manage benefits for their employees A unified experience on Web & Mobile which provides a one stop shop for all services. As result: One single account for a seamless & secured onboarding and profile management Integration between benefits Wallets ( , Online Partners) Acceleration of cross selling between products An easier way to manage all products for Clients & Users Integration of core functionalities into our Global App"
+    },
+    {
+      "id": 101,
+      "page": 19,
+      "section": "5. All-In-One: Overview Product",
+      "text": "5.2 User Journey Please find below the first version of the User Journey. This is a clickable mock-up, which displays the major steps the User must or is able to do within the new platform. To get a first impression please proceed with the following steps, the demo will also be presented in “Answering RFP Questions 1”: 1. Open the link in a web browser or mobile device and Enter the password."
+    },
+    {
+      "id": 102,
+      "page": 19,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "TOPIC URL Password User Journey v0.1 High-level User stories As a User, I want to onboard my account: [removed][link removed] City Card ACME Confidential RFP © Germany Page 20 of 32 16/01/2023 Start the onboarding via QR Code or via a provided download link. Enter my registration code in case the QR code is damaged. Be sure that the best possible security will be provided for my account. Verify my stated E-Mail address, if necessary. Be informed of what benefits and functionalities the new platform can offer. Choose what benefit (POS or Online) I want to receive for my first load. Select the region where I usually do my purchases (POS) See a preview of my selected region before finally confirming it (POS) See an overview of all available E-code and PDF partners (Online)"
+    },
+    {
+      "id": 103,
+      "page": 20,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "See a short description of the partner before going into the details (Online) Select and confirm the E-code/PDF partner for my first incoming load (Online) As a User, I want to Download the app Have a navigation to the site that offers the download of the native app. Have an alternative way to proceed when no smartphone is available As a User, I want to login to the application Login into the application by providing my password and email address. Possibility to reset my password. A direct link in case I haven't created an account yet. As a User, I want to manage my benefits Overview/dashboard with all my benefits, configuration possibilities, and next loads. Overview of functionalities I can use for the redemption method I selected"
+    },
+    {
+      "id": 104,
+      "page": 20,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "(transactions history, balance, settings, etc.) Current selected redemption area and a link to a store finder (POS) Possibility to order a physical card, add or remove my digital card to/from my wallet, reveal my pin, and block my card (POS) As a User, I want to have benefit configuration, so that I can manage my next loads within one dedicated area. See what type of benefit is currently selected Possibility to change from POS to Online See all important information for the selected partner. See a preview of my selection before finally confirming it. Visually see (blue checkmark) that my recent change was processed. ACME Confidential RFP © Germany Page 21 of 32 16/01/2023 Possibility to change from Online to POS"
+    },
+    {
+      "id": 105,
+      "page": 21,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "Select my redemption area See a preview of my selection before finally confirming it. As a User, I want to have a Store finder if I own a city card(iFrame integration of existing store locator) As a User, I want to have an Online shop where I can redeem my balance See my available balances within a partner wallet and a list of all available Online partners. Be able to redeem a part or the full balance of an Online partner wallet. See a preview of my purchase before finally confirming it. Be able to see and copy my recently purchased e-code/PDF voucher for this partner. As a User, I want to have an overview of account functionalities I can use Overview of ALL my purchased E-codes and PDF vouchers. Be able to manage my (in App-) notifications."
+    },
+    {
+      "id": 106,
+      "page": 21,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "Be able to edit my personal data. Be able to logout."
+    },
+    {
+      "id": 107,
+      "page": 21,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "5.3 Client Journey Please find below the first version of the Client Journey. This is a clickable mock-up, which displays the major steps the User must or is able to do within the new platform. To get a first impression please proceed with the following steps, the demo will also be presented in“Answering RFP Questions 1”: 1. Open the link in a web browser or mobile device and Enter the password."
+    },
+    {
+      "id": 108,
+      "page": 21,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "TOPIC URL Password Client Journey v0.1 [removed][link removed] ACME Confidential RFP © Germany Page 22 of 32 16/01/2023 As a Client, I want to register & manage my Profile: Onboard quickly and easily by using my email address or social logins such as Personio. Understand which data is required during the onboarding process and which is not, to minimize the time needed for registration. As a Client, I want to complete my first order: Benefit Configuration: o View a clear and easy-to-understand overview of the steps required to complete my order. o Understand the differences between various benefits and see an overview of available options. o Configure more than one product within one purchase, to save time and"
+    },
+    {
+      "id": 109,
+      "page": 22,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "improve efficiency. o Configure the amount and frequency of the loading per employee, to provide the best benefit experience. o Preview potential costs of the currently selected benefits. As a Client, I want to upload employee data: Import employee data via direct connections to my HR system, for speed and ease-of-use. Or import my employee data via a provided Excel sheet and get a complete summary of all costs. Or edit chosen benefits individually by employee, including load frequencies and dates. As a Client, I want to provide company data and a payment method: Enter company data such as name, logo, and contact information. Choose a payment method and have the option to enter a rebate code if applicable."
+    },
+    {
+      "id": 110,
+      "page": 22,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "Review and finalize the order with a clear summary of costs and next steps. As a Client, I want to have a summary within an Order confirmation: Review a final overview of my order and agree to terms and conditions before confirmation. Receive an order confirmation and guidance on the next steps that need to be taken. ACME Confidential RFP © Germany Page 23 of 32 16/01/2023 As a client I want to have a Dashboard with: An overview of my orders, employees, order history, and data. View and edit benefits of my employees, as well as onboard or delete employees. Request and download custom reports, to better analyse my employee benefit program. As a Client, I want to communicate with my employees: Send notifications and messages to specific employees or groups of employees."
+    },
+    {
+      "id": 111,
+      "page": 23,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "Create and manage custom campaigns for promoting different benefits. As a Client, I want to manage financials: Have a clear and transparent overview of all financial transactions, including costs and payments. Download invoices and financial reports for accounting and tax purposes. Have the ability to set up and manage budgets for employee benefits. As a Client, I want to have a high level of security: Ensure that all my data and transactions are securely encrypted and stored. Have the ability to set and manage access controls and permissions for employees and other stakeholders. Be informed of any security-related incidents and have access to a dedicated support team in case of issues. As a Client, I want to have a high level of customer support:"
+    },
+    {
+      "id": 112,
+      "page": 23,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "Have access to a dedicated customer support team for help and assistance. Have access to an easy-to-use, self-service knowledge base with helpful articles and tutorials. Be able to submit and track support tickets and issues. All the above client user stories will ensure that clients have a complete control over their employee benefit program, with the ability to manage employees, finances, security and have customer support, thus providing them a complete solution. They will be able to access all the necessary information and tools that they need to effectively administer employee benefits and keep their workforce engaged and motivated A demo will be organized during the first Q&A session with some wireframes & use"
+    },
+    {
+      "id": 113,
+      "page": 23,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "cases. ACME Confidential RFP © Germany Page 24 of 32 16/01/2023"
+    },
+    {
+      "id": 114,
+      "page": 24,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "5.4 MVP & Phasing All-in-One will create a unified and unique experience for 2 roles on 2 channels. The objective is to deliver the project in phases providing the maximum of value creation and taking in account the feasibility to connect to the right capabilities and the effort needed. We propose to work in 3 phases, for each of the phase we will define the MVP followed by a Continuous Improvements delivery. Phase 1: MVP Clients & Users for least complex clients/users–Launch Q1 2024: Client Extranet/Shop will go live independent of the 2 existing Client Solutions, replacing the current SME Solution Web Users will go live independently of the current platform, current platform home page will redirect the users to the new website"
+    },
+    {
+      "id": 115,
+      "page": 24,
+      "section": "4. You can fill out empty fields by clicking or tapping into it.",
+      "text": "My App Users will receive the new functionalities within web frames MVP will represent 90% of the full scope of the backlog. Remaining 10% will be delivered in Continuous improvements Phase 2: Migration of Existing clients/users A seamless onboarding for clients (and their Users) and one unique management platform are key to increase the number of Users on All-in-One and accelerate cross selling Web Clients will go live independently of the current platform From Q2 2024 onwards continuously migrate more and more complex client cases to the new All-in-One Solution thus replacing all existing client solutions by Q4 2024 Phase 3: Continuous Improvement/Run Phase ACME ACME Confidential RFP © Germany Page 25 of 32 16/01/2023"
+    },
+    {
+      "id": 116,
+      "page": 25,
+      "section": "6. Architecture & Technology",
+      "text": "6.1 High level Architecture A System Landscape diagram (https://c4model.com/#SystemLandscapeDiagram) is a good starting point for documenting architecture for the All-In-One Platform. It focuses on the surroundings of the system rather than on its internals. It presents a big picture– users and the other systems the Platform will interact with. It also shows a boundary of theenterprise, so that it’s possible to distinguish between internal and externals users and systems. ACME ACME Maps ACME Data Gateway ACME 16/01/2023Confidential RFP © Germany Page 26 of 32"
+    },
+    {
+      "id": 117,
+      "page": 26,
+      "section": "6. Architecture & Technology",
+      "text": "6.2 Front End Technology Development Frameworks Web technology: Development in framework ReactJS or Angular ReactJS and Angular are the 2 standards of Group"
+    },
+    {
+      "id": 118,
+      "page": 26,
+      "section": "6. Architecture & Technology",
+      "text": "6.3 Rules & guidelines for development: design Set of guidelines for design of applications: Security and Data protection are permanent concerns Integrate Design for Failure when developing o No big bang release. o Feature flipping management must be implemented. o No dependency between Operational Systems. All OS should be independent. All systems must be able to work independently even in“degraded mode” Think Multi by design o Multi languages o Multi Countries o Multi business units One unique system as master of the data. Align processes between stakeholders. No custom or dedicated process for some customers. Think PAAS when designing application - Infrastructure on Azure Think performance during design phase."
+    },
+    {
+      "id": 119,
+      "page": 26,
+      "section": "6. Architecture & Technology",
+      "text": "o Maximum response duration (Max 1 second) o Sites will be load-balanced. o Use of CDN for assets. o Use performant cache strategy. Cache Redis. (Duration + Invalidation) o Cache on Front + Server Cache optimized Repository git on Azure DevOps o Code review by Sonar (repo must be configured in that way o Review Sonar issues reports. No blocker and no critical. ACME ACME 16/01/2023Confidential RFP © Germany Page 27 of 32"
+    },
+    {
+      "id": 120,
+      "page": 27,
+      "section": "6. Architecture & Technology",
+      "text": "6.4 Rules & guidelines for development: Testing Set of guidelines for testing of applications: Unit Testing written, up-to-date and cover all new code System test written and up to date Test plan up to date NR Test up to date Features validated by stakeholders Bench Testing done on new features"
+    },
+    {
+      "id": 121,
+      "page": 27,
+      "section": "6. Architecture & Technology",
+      "text": "6.5 Rules & guidelines for development: Logging Set of guidelines for Logging of applications: Use centralized log tool AppInsight for compatible technologies Each feature is delivered with the required Support and Functional log. Alerting and dashboard are configured into the used tools"
+    },
+    {
+      "id": 122,
+      "page": 27,
+      "section": "6. Architecture & Technology",
+      "text": "6.6 Rules & guidelines for development: Release Management Set of guidelines for release of applications: All develop & master branches protected by a Pull Request o Code review o Code quality scan: Sonar scan o Security scan: Checkmarx scan o Code Coverage Yaml pipeline definition should be used o For binaries o For stages (infra as code) Approvals on stages o Testers after UAT o Production/Test manager after staging o PO + lead dev before Production"
+    },
+    {
+      "id": 123,
+      "page": 27,
+      "section": "6. Architecture & Technology",
+      "text": "6.7 Web analytics, A/B testing & tag management Matomo (w/ Premium features), hosted on 's datacenters is the Group solution for Web analytics, A/B testing & tag management ACME"
+    },
+    {
+      "id": 124,
+      "page": 28,
+      "section": "ACME ACME",
+      "text": "16/01/2023Confidential RFP © Germany Page 28 of 32 https://fr.matomo.org/"
+    },
+    {
+      "id": 125,
+      "page": 28,
+      "section": "ACME ACME",
+      "text": "6.8 Monitoring & Performance Management Application Insights is a feature of Azure Monitor that provides extensible application performance management (APM) and monitoring for live web apps. https://docs.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview"
+    },
+    {
+      "id": 126,
+      "page": 28,
+      "section": "ACME ACME",
+      "text": "6.9 Headless CMS Contentful is the Group solution for CMS headless. https://www.contentful.com/"
+    },
+    {
+      "id": 127,
+      "page": 28,
+      "section": "ACME ACME",
+      "text": "6.10 Collaborative tools For an optimal collaboration in this project, we will use these different standard tools Jira:Product Backlog Azure DevOps:Development backlog, Sprint management & Release Confluence: knowledge management Figma: System design Teams:project space & collaboration All access will be managed by for Teams, Confluence, Jira and Azure for the project. ACME ACME ACME 16/01/2023Confidential RFP © Germany Page 29 of 32"
+    },
+    {
+      "id": 128,
+      "page": 29,
+      "section": "ACME ACME",
+      "text": "6.11 Legal Contract & Conditions Please describe the following aspects of your legal contract and conditions: a. Detailed pricing for teams/squad: daily rate, average number of days by week, backup solution if departure or long absence, work location. b. Validity of the offer c. Duration of commitment d. Invoicing rules e. Exit period notice and handover f. Proposed Limits of Liability. g. An NDA will be required by all parties–please provide your standard NDA, if available. ACME 16/01/2023Confidential RFP © Germany Page 30 of 32"
+    },
+    {
+      "id": 129,
+      "page": 30,
+      "section": "7. Appendix",
+      "text": "7.1. Neues Userportal Testaufgabe Wofür ist dieser Test? Mit der vorgegebenen Aufgabenstellung möchten wir exemplarisch die neuen, möglichen Funktionalitäten eines neuen User Portals aufzeigen. WICHTIGE HINWEISE–BITTE VORAB LESEN: Das Mockupfunktioniert nur für die vorgegebene Aufgabenstellung, es ist kein vollumfänglich funktionierendes Portal, d.h. alle anderen Funktionen sind aktuell noch nicht klickbar/vorhanden. Es sind nur bestimmte Funktionen (siehe Aufgabenstellung) anklickbar. Wenn die Schritte der Aufgabenstellung nicht in der vorgegebenen Reihenfolge durchgeführt werden, kommt man nicht weiter. In diesem Mockup funktionieren noch keine Tastatureingaben. Die Felder werden automatisch durch Klicken ausgefüllt: Um ein Feld auszufüllen/zu bearbeiten einfach in"
+    },
+    {
+      "id": 130,
+      "page": 30,
+      "section": "7. Appendix",
+      "text": "das Feld reinklicken und nochmal klicken, damit sich das Feld füllt. Testaufgabe: Du bist Carla Cool, Mitarbeiterin bei Musterfirma. Dein Arbeitgeber hat angekündigt, dass alle Mitarbeiter ganz neu als Gehaltsextra ein Benefit von bekommen werden. Gerade eben hast du eine Einladungs-E-Mail von erhalten und möchtest dich nun bei registrieren, um dein Benefit nutzen zu können."
+    },
+    {
+      "id": 131,
+      "page": 30,
+      "section": "2. Registriere dich beim -Portal, indem du den Schritten folgst.",
+      "text": "a. Klicke auf das Erklärvideo und lies dir die Stichpunkte durch. b. Wähle als deinen 1. Benefit folgendes aus: City, deine PLZ ist 80339."
+    },
+    {
+      "id": 132,
+      "page": 30,
+      "section": "5. Dein Guthaben auf der City für die PLZ-Region 80:",
+      "text": "a. Mach deine City für die PLZ-Region 80 einsatzbereit, indem du sie zu deiner Wallet hinzufügst b. Schaue nach, in welchen Geschäften du mit deiner City bezahlen kannst."
+    },
+    {
+      "id": 133,
+      "page": 30,
+      "section": "6. Von deinem Arbeitgeber bekommst du nicht nur jeden Monat einen Benefit,",
+      "text": "sondern auch einen extra Benefit zu deinem Geburtstag. Du weißt jetzt schon, dass du dich von dem Extra-Guthaben zu deinem Geburtstag gerne mal wieder bei Decathlon ausstatten möchtest. Wähle aus, dass du zu deinem Geburtstag Decathlon Guthaben bekommen möchtest. ACME ACME ACME ACME ACME ACME ACME ACME ACME ACME 16/01/2023Confidential RFP © Germany Page 31 of 32"
+    },
+    {
+      "id": 134,
+      "page": 31,
+      "section": "7. Inzwischen hattest du Geburtstag und hast deinen Geburtstags-Benefit erhalten.",
+      "text": "Wie von dir gewünscht hast du Guthaben für Decathlon erhalten. a. Schaue dir die Details deines Decathlon Guthabens an. b. Du möchtest bei Decathlon online Artikel für 40€ bestellen und möchtest dafür deinDecathlon Guthaben nutzen. Kaufe dir einen 40€ Decathlon Gutschein in der App."
+    },
+    {
+      "id": 135,
+      "page": 31,
+      "section": "7. Inzwischen hattest du Geburtstag und hast deinen Geburtstags-Benefit erhalten.",
+      "text": "7.2. Neues Kundenportal Testaufgabe Wofür ist dieser Test? Mit der vorgegebenen Aufgabenstellung möchten wir exemplarisch die neuen, möglichen Funktionalitäten eines neuen Kunden Bestellportals aufzeigen. WICHTIGE HINWEISE–BITTE VORAB LESEN: Das Mockup funktioniert nur für die vorgegebene Aufgabenstellung, es ist kein vollumfänglich funktionierendes Portal, d.h. alle anderen Funktionen sind aktuell noch nicht klickbar/vorhanden. Es sind nur bestimmte Funktionen (siehe Aufgabenstellung) anklickbar. Wenn die Schritte der Aufgabenstellung nicht in der vorgegebenen Reihenfolge durchgeführt werden, kommt man nicht weiter. In diesem Mockup funktionieren noch keine Tastatureingaben. Die Felder werden automatisch durch Klicken ausgefüllt: Um ein Feld auszufüllen/zu bearbeiten"
+    },
+    {
+      "id": 136,
+      "page": 31,
+      "section": "7. Inzwischen hattest du Geburtstag und hast deinen Geburtstags-Benefit erhalten.",
+      "text": "einfach in das Feld reinklicken und nochmal klicken, damit sich das Feld füllt. AUFGABENSTELLUNG: Sie möchten im Portal erstmals Benefits für Ihre Mitarbeiter bestellen und verwalten. Bitte führen Sie Ihre Bestellung in exakt dieser Reihenfolge durch:"
+    },
+    {
+      "id": 137,
+      "page": 31,
+      "section": "2. Führen Sie Ihre erste Bestellung im Portal aus:",
+      "text": "a. Wählen Sie folgende Benefits für Ihre Mitarbeiter aus: i. Wählen Sie zuerst den „Sachbezug“ aus und konfigurieren Sie ihn folgendermaßen: 50€, monatlich. ii. Wählen Sie anschließend zusätzlich zum „Sachbezug“ ein „Geschenk zu persönlichem Anlass“ aus und konfigurieren Sie es folgendermaßen: 40€ zum Geburtstag. b. Importieren Sie die Daten Ihrer Mitarbeiter im Bestellprozess, indem Sie die Verknüpfung zu Personio nutzen. c. Bearbeiten Sie die Mitarbeiterdaten so, dass das Geburtsdatum bei allen Mitarbeitern angegeben ist. ACME ACME ACME ACME ACME ACME 16/01/2023Confidential RFP © Germany Page 32 of 32 d. Bearbeiten Sie die Mitarbeiterdaten so, dass Mitarbeiterin „Carla Cool“ nur 30€ Sachbezug monatlich erhält."
+    },
+    {
+      "id": 138,
+      "page": 32,
+      "section": "2. Führen Sie Ihre erste Bestellung im Portal aus:",
+      "text": "e. Schließen Sie Ihre Bestellung ab."
+    },
+    {
+      "id": 139,
+      "page": 32,
+      "section": "3. Einige Tage nach Ihrer Bestellung meldet sich Mitarbeiterin Carla Cool bei Ihnen,",
+      "text": "dass sie keine Einladung zum Benefitportal erhalten hat. Veranlassen Sie im Portal, dass sie die Einladungs-E-Mail erneut zugeschickt bekommt. ACME ACME"
     }
   ]
 }
